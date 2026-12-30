@@ -23,7 +23,7 @@ export function filaCobro(x) {
           ${q === 'inquilino' ? `Vence el ${fecha(x.vence)}` : `${nombreUsuario(x.contrato.inq)} · ${nombreInmueble(x.contrato.inm)}`}
         </small>
       </div>
-      ${chip(t, c)}
+      <div class="co-e">${chip(t, c)}${x.acuerdo && chip(textoAcuerdo(x), 'esp')}</div>
       <div class="co-m">
         <b>${bs(administra() ? x.k.canon : x.total)}</b>
         <small>
@@ -34,7 +34,6 @@ export function filaCobro(x) {
       <div class="co-b">
         ${q === 'inquilino' && pend && boton('pagar', 'Pagar', 'pri', { id: x.id })}
         ${q === 'inquilino' && x.puedeAcuerdo && boton('acuerdo', 'Proponer acuerdo', 'sec', { id: x.id })}
-        ${x.acuerdo && chip(textoAcuerdo(x), 'esp')}
         ${pend && x.acuerdo?.estado === 'propuesto' && ['propietario', 'admin'].includes(q) && boton('acepta', 'Ver acuerdo', 'sec', { id: x.id })}
         ${q === 'admin' && x.estado === 'confirmar' && boton('confirmar', 'Confirmar ingreso', 'pri', { id: x.id })}
         ${q === 'admin' && x.estado === 'confirmar' && boton('norecibido', 'No llegó', 'sec', { id: x.id })}

@@ -40,7 +40,7 @@ export const vista = soloAdmin(() => {
     </section>
     ${mora.length > 0 &&
     h`
-      <section>
+      <section class="panel">
         <h2>Alternativas para no perder la vivienda</h2>
         ${[...new Set(mora.map((x) => x.con))].map((id) => {
       const c = estado.contratos[id];

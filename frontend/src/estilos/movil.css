@@ -133,8 +133,12 @@
   .calc {
     grid-template-columns: 1fr;
   }
+  .cobros {
+    display: block;
+  }
   .cobro {
     grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
   }
   .co-b {
     justify-content: flex-start;

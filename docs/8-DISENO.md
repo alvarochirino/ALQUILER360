@@ -15,6 +15,7 @@ La web y la app comparten colores y letra. Si cambias un color, cámbialo en los
 | Elemento | Cómo va |
 |---|---|
 | **Tarjeta o panel** | Fondo blanco y línea fina, sin sombra |
+| **Lista o tabla** | Siempre dentro de una tarjeta, con su título adentro. Nunca suelta sobre el fondo |
 | **Dato principal** | Tarjeta petróleo con letra blanca. Una por pantalla |
 | **Recuadro dentro de una tarjeta** | Gris petróleo claro, sin línea ni sombra |
 | **Campo** | Fondo blanco y contorno |

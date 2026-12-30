@@ -32,12 +32,22 @@
 .acc {
   border-radius: 20px;
 }
+/* Una lista o tabla nunca va suelta sobre el fondo: su sección es la tarjeta, con el título adentro */
+#vista > section:not(.panel):has(> .linea, > .cobros, > .scroll, > .obj, > div > .linea),
+#vista > :is(.cobros, .scroll, .con-top, div:has(> .linea)) {
+  background: var(--sup);
+  border: 1px solid var(--lin);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 24px);
+}
+#vista > section:has(> .linea, > .cobros, > .scroll, > .obj, > div > .linea) {
+  gap: 8px;
+}
 /* Las tarjetas de color no necesitan línea */
 .kpi.g,
 .panel.opc,
 .acc.a1,
 .acc.a2,
-.escalera li.on,
 .tarea[aria-pressed='true'] {
   border-color: transparent;
 }

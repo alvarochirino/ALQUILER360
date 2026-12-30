@@ -13,6 +13,7 @@
   align-content: start;
 }
 .kpi.g {
+  order: -1;
   flex: 1.8 1 304px;
 }
 .kpi.g b {
@@ -136,17 +137,35 @@
 .opc .avance i {
   background: #ff7a59;
 }
+/* Todas las filas comparten las mismas columnas */
+.cobros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  column-gap: 24px;
+}
 .cobro {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) 150px 170px minmax(190px, auto);
-  gap: 8px 16px;
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+  row-gap: 8px;
   align-items: center;
   padding: 12px 0;
   border-bottom: 1px solid var(--lin);
 }
 .co-1,
-.co-m {
+.co-m,
+.co-e {
   display: grid;
+  gap: 4px;
+}
+.co-1,
+.co-m {
+  gap: 0;
+}
+.cobro:last-child,
+.obj:last-child,
+tbody tr:last-child td {
+  border-bottom: 0;
 }
 .co-1 b::first-letter {
   text-transform: uppercase;
@@ -447,8 +466,13 @@
   gap: 4px;
   align-content: start;
 }
-.escalera li.on {
-  background: var(--opc-f);
+.escalera strong {
+  align-self: end;
+  margin-top: 8px;
+  color: var(--gris);
+}
+.escalera li.on strong {
+  color: var(--mal);
 }
 .escalera b {
   font-size: var(--t4);

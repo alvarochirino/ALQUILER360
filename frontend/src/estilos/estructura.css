@@ -101,18 +101,21 @@
   top: 64px;
   height: calc(100dvh - 64px);
   overflow: auto;
-  padding: 16px 12px;
+  padding: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lin) transparent;
   border-right: 1px solid var(--lin);
   background: var(--sup);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 #lado a {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 48px;
+  flex: none;
+  min-height: 42px;
   padding: 0 12px;
   border-radius: 12px;
   text-decoration: none;
@@ -145,6 +148,9 @@
   max-width: 1280px;
   width: 100%;
   margin-inline: auto;
+}
+#vista > .b {
+  justify-self: start;
 }
 #vista > section,
 .fi-iz > section {
