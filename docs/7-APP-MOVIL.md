@@ -83,22 +83,18 @@ Las notificaciones no funcionan en Expo Go: hace falta el APK.
 
 Se compila en los servidores de Expo; no hace falta Android Studio. Necesitas una cuenta gratuita en [expo.dev](https://expo.dev), el proyecto ya publicado en Railway y el código en Git (Expo sube la carpeta principal completa, porque la app usa `compartido/`).
 
-1. Entra a la carpeta y a tu cuenta:
+1. Revisa que `EXPO_PUBLIC_SERVIDOR`, en `movil/eas.json`, tenga la dirección de tu Railway.
+2. Entra a la carpeta y a tu cuenta (solo la primera vez):
    ```
    cd movil
    npx eas-cli@latest login
-   npx eas-cli@latest init
-   ```
-   `init` crea el proyecto en Expo y anota su `projectId` en `app.json`. Sin él no hay notificaciones.
-2. Guarda la dirección del servidor. Repite el comando con `--environment production` para la versión de tienda:
-   ```
-   npx eas-cli@latest env:create --name EXPO_PUBLIC_SERVIDOR --value https://tu-direccion.up.railway.app --environment preview --visibility plaintext
    ```
 3. Compila:
    ```
-   npx eas-cli@latest build -p android --profile preview
+   npm run apk
    ```
-   Al terminar da un enlace y un QR para instalar el APK. La primera vez pregunta por la firma de Android: acepta que Expo la genere y la guarde.
+   La primera vez pregunta si crea el proyecto en Expo y si genera la firma de Android: responde que sí a las dos. Anota el `projectId` en `app.json`; guarda ese cambio en Git, porque sin él no hay notificaciones.
+4. Al terminar da un enlace y un QR. Ábrelo en el celular para descargar e instalar el APK.
 
 | Perfil de `eas.json` | Para qué |
 |---|---|

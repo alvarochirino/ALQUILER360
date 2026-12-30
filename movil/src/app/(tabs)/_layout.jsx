@@ -1,8 +1,9 @@
 // Pestañas de cada perfil. Las que no aparecen abajo se abren desde "Más".
 import { Tabs } from 'expo-router';
+import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ALTO_BARRA, EspacioBarra } from '../../componentes/barra';
-import { Icono } from '../../componentes/base';
+import { Icono, Texto } from '../../componentes/base';
 import { Campana, Volver, useCabecera } from '../../componentes/cabecera';
 import { LETRA, useColores } from '../../componentes/tema';
 import { useMisDatos } from '../../datos/consultas';
@@ -26,6 +27,36 @@ const ABAJO = {
   admin: ['index', 'mensajes', 'mas'],
 };
 const INICIO = { visita: ['Entrar', 'user'], propietario: ['Resumen', 'chart-column'], gestor: ['Hoy', 'sun'] };
+
+/** Ícono con la cantidad de urgentes a un costado, sin tapar el dibujo. */
+function Dibujo({ nombre, color, cuantos }) {
+  const C = useColores();
+  return (
+    <View>
+      <Icono nombre={nombre} color={color} />
+      {cuantos > 0 && (
+        <View
+          style={{
+            position: 'absolute',
+            top: -4,
+            left: 22,
+            minWidth: 18,
+            height: 18,
+            borderRadius: 9,
+            paddingHorizontal: 4,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: C.ac,
+          }}
+        >
+          <Texto peso={700} tam={12} color={C.acT}>
+            {cuantos > 9 ? '9+' : cuantos}
+          </Texto>
+        </View>
+      )}
+    </View>
+  );
+}
 
 export default function Pestanas() {
   const C = useColores();
@@ -67,9 +98,8 @@ export default function Pestanas() {
               title,
               href: visible ? undefined : null,
               headerLeft: visible ? undefined : () => <Volver />,
-              tabBarIcon: ({ color }) => <Icono nombre={dibujo} color={color} />,
-              tabBarBadge: visible && nombre === conUrgentes && urgentes ? urgentes : undefined,
-              tabBarBadgeStyle: { backgroundColor: C.ac, color: C.acT },
+              tabBarIcon: ({ color }) => <Dibujo nombre={dibujo} color={color} cuantos={visible && nombre === conUrgentes ? urgentes : 0} />,
+              tabBarAccessibilityLabel: visible && nombre === conUrgentes && urgentes ? `${title}, ${urgentes} por atender` : title,
             }}
           />
         );

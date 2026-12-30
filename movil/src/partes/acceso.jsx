@@ -4,7 +4,7 @@ import { NOMBRE_ROL } from '@alquiler360/compartido/catalogos.js';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Avatar, Boton, Foto, Gris, Icono, Linea, Nota, Panel, Pantalla, Texto, Titulo } from '../componentes/base';
+import { Boton, Foto, Gris, Icono, Linea, Nota, Panel, Pantalla, Texto, Titulo } from '../componentes/base';
 import { Campo, Opciones, aNumero, exigir, useFormulario } from '../componentes/formulario';
 import { useHoja } from '../componentes/hoja';
 import { useMisDatos } from '../datos/consultas';
@@ -142,9 +142,10 @@ export function PerfilesDemo() {
       <Opciones valor={rol} onCambio={setRol} opciones={ORDEN.map((r) => [r, NOMBRE_ROL[r]])} />
       <View style={{ gap: 12 }}>
         {personas.map(({ u, p }) => (
-          <PersonaDemo
+          <Linea
             key={u.id}
-            u={u}
+            persona={u.nombre}
+            titulo={u.nombre}
             texto={entrando === u.id ? 'Entrando...' : u.id === yo ? 'Es tu perfil actual' : p[0]?.t || 'Sin pendientes'}
             onPress={() => elegir(u.id)}
           />
@@ -153,11 +154,3 @@ export function PerfilesDemo() {
     </>
   );
 }
-const PersonaDemo = ({ u, texto, onPress }) => (
-  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-    <Avatar nombre={u.nombre} />
-    <View style={{ flex: 1 }}>
-      <Linea titulo={u.nombre} texto={texto} onPress={onPress} />
-    </View>
-  </View>
-);

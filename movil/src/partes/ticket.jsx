@@ -85,8 +85,12 @@ export function Ticket({ t }) {
   const { abrir } = useHoja();
   return (
     <Panel>
-      <Texto peso={700}>{t.titulo}</Texto>
-      <Chip estado={ESTADOS_TICKET[t.estado]} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Texto peso={700} style={{ flex: 1 }}>
+          {t.titulo}
+        </Texto>
+        <Chip estado={ESTADOS_TICKET[t.estado]} />
+      </View>
       <Texto tam={14}>{t.detalle}</Texto>
       <Gris>
         {t.area}, urgencia {t.urg}, {fecha(t.fecha)}

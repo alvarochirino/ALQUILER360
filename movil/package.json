@@ -34,6 +34,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "lint": "eslint src",
+    "apk": "npx eas-cli@latest build -p android --profile preview",
     "revisar": "npx expo-doctor"
   },
   "private": true,

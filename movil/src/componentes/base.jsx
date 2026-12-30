@@ -47,11 +47,13 @@ export function Pantalla({ children, pie }) {
   );
 }
 
+const EnFila = createContext(false);
 /** Mientras la acción termina no se puede tocar otra vez; si falla, muestra el motivo. */
 export function Boton({ texto, tipo = 'pri', icono, onPress, desactivado, etiqueta }) {
   const C = useColores();
   const e = estilos(C);
   const { aviso } = useHoja();
+  const enFila = use(EnFila);
   const enCurso = useRef(false);
   const [ocupado, setOcupado] = useState(false);
   const [fondo, letra] = { pri: [C.pri, C.priT], sec: [C.sup, C.pri], txt: ['transparent', C.pri], pel: [C.mal, C.priT] }[tipo];
@@ -80,12 +82,12 @@ export function Boton({ texto, tipo = 'pri', icono, onPress, desactivado, etique
       style={({ pressed }) => [
         e.boton,
         { backgroundColor: fondo, borderColor: tipo === 'sec' ? C.borde : 'transparent', opacity: desactivado ? 0.5 : pressed ? 0.75 : 1 },
-        tipo === 'txt' && { paddingHorizontal: 8 },
+        tipo === 'txt' ? { paddingHorizontal: 4 } : enFila && { flexGrow: 1 },
       ]}
     >
       {ocupado ? <ActivityIndicator color={letra} size="small" /> : icono && <Icono nombre={icono} tam={20} color={letra} />}
       {!!texto && (
-        <Texto peso={600} color={letra} style={{ textAlign: 'center', flexShrink: 1 }}>
+        <Texto peso={600} color={letra} style={{ textAlign: 'center', flexShrink: 1, textDecorationLine: tipo === 'txt' ? 'underline' : 'none' }}>
           {texto}
         </Texto>
       )}
@@ -143,9 +145,13 @@ export const Seccion = ({ titulo, children }) => (
     {children}
   </View>
 );
-/** Botones en fila. Si ninguno corresponde, no ocupa lugar. */
+/** Botones en fila, repartidos en todo el ancho. Si ninguno corresponde, no ocupa lugar. */
 export const Acciones = ({ children }) =>
-  Children.toArray(children).length > 0 && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>{children}</View>;
+  Children.toArray(children).length > 0 && (
+    <EnFila value={true}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, rowGap: 8, alignItems: 'center' }}>{children}</View>
+    </EnFila>
+  );
 
 /** Mensaje de color dentro de una pantalla. */
 export function Nota({ tono = '', children }) {
@@ -168,13 +174,14 @@ export function Cita({ children }) {
 }
 
 /** Fila de una lista. Con onPress muestra la flecha. Fuera de un panel es una tarjeta. */
-export function Linea({ titulo, texto, icono, foto, chip, derecha, onPress, resaltada }) {
+export function Linea({ titulo, texto, icono, foto, persona, chip, derecha, onPress, resaltada }) {
   const C = useColores();
   const e = estilos(C);
   const dentro = use(EnPanel);
   const cuerpo = (
     <>
       {foto !== undefined && <Foto foto={foto} style={{ width: 64, height: 64, borderRadius: 16 }} />}
+      {persona && <Avatar nombre={persona} />}
       {icono && (
         <View style={e.icono}>
           <Icono nombre={icono} tam={20} color={C.pri} />
@@ -241,7 +248,7 @@ export function Avance({ parte }) {
   const C = useColores();
   return (
     <View
-      style={{ height: 12, borderRadius: 6, backgroundColor: C.sup2, padding: 2 }}
+      style={{ height: 8, borderRadius: 4, backgroundColor: C.sup2, overflow: 'hidden' }}
       accessibilityRole="progressbar"
       aria-valuenow={Math.round(parte * 100)}
     >

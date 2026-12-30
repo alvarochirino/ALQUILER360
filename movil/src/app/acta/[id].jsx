@@ -69,17 +69,22 @@ export default function Acta() {
               const r = acta.items[o.id];
               return (
                 <Panel key={o.id}>
-                  <Texto peso={600}>
-                    {o.cant > 1 ? `${o.cant} × ` : ''}
-                    {o.obj}
-                  </Texto>
-                  <Gris>
-                    {salida ? 'Al ingresar' : 'En la ficha'}: {ESTADOS[referencia(o)].toLowerCase()}
-                    {o.valor > 0 ? `, reposición ${bs(o.valor)}` : ''}
-                  </Gris>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <View style={{ flex: 1, gap: 4 }}>
+                      <Texto peso={600}>
+                        {o.cant > 1 ? `${o.cant} × ` : ''}
+                        {o.obj}
+                      </Texto>
+                      <Gris>
+                        {salida ? 'Al ingresar' : 'En la ficha'}: {ESTADOS[referencia(o)].toLowerCase()}
+                        {o.valor > 0 ? `, reposición ${bs(o.valor)}` : ''}
+                      </Gris>
+                    </View>
+                    {!edita && <Chip estado={r ? [ESTADOS[r.estado], r.estado > 2 ? 'mal' : 'ok'] : ['Sin revisar', 'neu']} />}
+                  </View>
                   {!!r?.nota && <Nota tono="esp">{r.nota}</Nota>}
                   {r?.foto && <Foto foto={r.foto} etiqueta={`Foto de ${o.obj}`} style={{ width: 120, height: 90, borderRadius: 12 }} />}
-                  {edita ? (
+                  {edita && (
                     <>
                       <Opciones valor={r?.estado} onCambio={marcar(o)} opciones={ESTADOS.map((t, i) => [i, t])} />
                       <Boton
@@ -94,8 +99,6 @@ export default function Acta() {
                         }
                       />
                     </>
-                  ) : (
-                    <Chip estado={r ? [ESTADOS[r.estado], r.estado > 2 ? 'mal' : 'ok'] : ['Sin revisar', 'neu']} />
                   )}
                 </Panel>
               );

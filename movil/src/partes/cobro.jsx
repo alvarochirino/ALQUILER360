@@ -15,6 +15,7 @@ import { Pago, nombreCanal } from './pago';
 const DIAS_PRIMERA_CUOTA = 45;
 const GESTION_POR_ETAPA = { 1: 'Recordatorio', 2: 'Llamada', 3: 'Propuesta de acuerdo', 4: 'Derivar a asistencia legal' };
 
+const conMayuscula = (t) => t[0].toUpperCase() + t.slice(1);
 const textoAcuerdo = ({ estado, acuerdo }) =>
   acuerdo.estado === 'aceptado' && estado !== 'pagado'
     ? `Acuerdo: cuota ${Math.min(acuerdo.cuotas, (acuerdo.pagadas || 0) + 1)} de ${acuerdo.cuotas}`
@@ -201,23 +202,25 @@ export function Cobro({ x, conInmueble }) {
     );
   return (
     <Panel>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Texto peso={700}>{mes(x.ini)}</Texto>
-          <Gris>
-            {inquilino ? `Vence el ${fecha(x.vence)}` : conInmueble ? `${nombre(x.contrato.inq)}\n${titulo(x.contrato.inm)}` : nombre(x.contrato.inq)}
-          </Gris>
-          <Chip estado={estadoCobro(x)} />
-        </View>
-        <View style={{ alignItems: 'flex-end' }}>
+      <View style={{ gap: 4 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+          <Texto peso={700} style={{ flexShrink: 1 }}>
+            {conMayuscula(mes(x.ini))}
+          </Texto>
           <Texto peso={700} tam={20}>
             {bs(administra ? x.k.canon : x.total)}
           </Texto>
-          {x.recargo > 0 && <Gris>{`${administra ? 'más' : 'incluye'} ${bs(x.recargo)} de recargo`}</Gris>}
-          {pendiente && x.saldo !== x.total && <Gris>falta {bs(x.saldo)}</Gris>}
         </View>
+        <Gris>
+          {inquilino ? `Vence el ${fecha(x.vence)}` : conInmueble ? `${nombre(x.contrato.inq)}\n${titulo(x.contrato.inm)}` : nombre(x.contrato.inq)}
+        </Gris>
+        {x.recargo > 0 && <Gris>{`${administra ? 'Más' : 'Incluye'} ${bs(x.recargo)} de recargo`}</Gris>}
+        {pendiente && x.saldo !== x.total && <Gris>Falta {bs(x.saldo)}</Gris>}
       </View>
-      {x.acuerdo && <Chip estado={[textoAcuerdo(x), 'esp']} />}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        <Chip estado={estadoCobro(x)} />
+        {x.acuerdo && <Chip estado={[textoAcuerdo(x), 'esp']} />}
+      </View>
       <Acciones>
         {inquilino && pendiente && <Boton texto={x.cuotas > 1 ? `Pagar cuota de ${bs(x.aPagar)}` : 'Pagar'} onPress={pagar} />}
         {inquilino && x.puedeAcuerdo && (

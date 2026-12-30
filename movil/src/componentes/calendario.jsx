@@ -34,7 +34,7 @@ export function Calendario({ valor, onCambio, minimo, maximo, rango, ocupado = [
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Flecha nombre="chevron-left" etiqueta="Mes anterior" onPress={() => setVisto(sumaMeses(visto, -1))} oculta={visto <= primero(minimo)} />
         <Texto peso={700} accessibilityLiveRegion="polite">
-          {mes(visto)}
+          {mes(visto).replace(/^./, (l) => l.toUpperCase())}
         </Texto>
         <Flecha
           nombre="chevron-right"
