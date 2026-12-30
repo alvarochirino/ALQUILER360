@@ -8,6 +8,7 @@ dist/
 .DS_Store
 .expo/
 # Claves de Firebase, Expo y firma de la app
+google-services.json
 *service-account*.json
 *firebase-adminsdk*.json
 *.jks

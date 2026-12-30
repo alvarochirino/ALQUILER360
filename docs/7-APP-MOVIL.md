@@ -111,9 +111,13 @@ El servidor guarda cada aviso y lo envía por el servicio de Expo. Si el envío 
 Para Android hay que conectar Firebase una sola vez ([guía de Expo](https://docs.expo.dev/push-notifications/fcm-credentials/)):
 
 1. En [Firebase](https://console.firebase.google.com) crea un proyecto y agrega una app Android con el identificador `bo.alquiler360.app`.
-2. Descarga `google-services.json`, ponlo en `movil/` y agrega en `app.json`, dentro de `android`: `"googleServicesFile": "./google-services.json"`.
-3. En Firebase, **Configuración > Cuentas de servicio > Generar clave privada**. Sube ese archivo con `npx eas-cli@latest credentials` (Android > Google Service Account > FCM V1). **No lo guardes en el proyecto**: es secreto.
-4. Compila otra vez el APK, instálalo y acepta el permiso.
+2. Descarga `google-services.json` y ponlo en `movil/`. Git lo ignora; `app.config.js` lo toma y avisa si es de otra app.
+3. Entrégalo a Expo, desde `movil/`:
+   ```
+   npm run firebase
+   ```
+4. En Firebase, **Configuración del proyecto > Cuentas de servicio > Generar nueva clave privada**. Súbela en [expo.dev](https://expo.dev), en tu proyecto: **Credentials > Android > `bo.alquiler360.app` > FCM V1 service account key**. **Es secreta**: no la guardes en el proyecto ni la compartas.
+5. Compila otra vez con `npm run apk`, instala y acepta el permiso.
 
 Para comprobarlo, entra con dos cuentas: que una escriba un mensaje a la otra. Si no llega, toca **Más > Activar notificaciones** en la app: dice qué falta.
 

@@ -38,6 +38,7 @@
     "web": "expo start --web",
     "lint": "eslint src",
     "apk": "npx eas-cli@latest build -p android --profile preview",
+    "firebase": "npx eas-cli@latest env:set preview --name GOOGLE_SERVICES_JSON --type file --value ./google-services.json --visibility sensitive",
     "revisar": "npx expo-doctor"
   },
   "private": true,
