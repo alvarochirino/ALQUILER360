@@ -1,32 +1,40 @@
 # Línea gráfica
 
-La web y la app comparten colores, letra, espacios y profundidad. Si cambias un color, cámbialo en los dos archivos:
+ALQUILER 360 se reconoce por tres cosas: **petróleo** para lo importante, **coral** en detalles chicos y **fotos grandes y limpias**. Todo lo demás es blanco, gris suave y líneas finas.
+
+La web y la app comparten colores y letra. Si cambias un color, cámbialo en los dos archivos:
 
 | | Web | App |
 |---|---|---|
-| Colores y profundidad | `frontend/src/estilos/variables.css` | `movil/src/componentes/tema.js` |
+| Colores y sombra | `frontend/src/estilos/variables.css` | `movil/src/componentes/tema.js` |
 | Qué elemento lleva cada estilo | `frontend/src/estilos/superficies.css` | `movil/src/componentes/base.jsx` |
-| Luz de las fotos | `frontend/src/nucleo/luz.js` | `movil/src/componentes/foto.jsx` |
+| Luz de la foto principal | `frontend/src/nucleo/luz.js` | `movil/src/componentes/foto.jsx` |
 
-## Dónde va cada estilo
+## Un estilo por elemento
 
-Cada uno tiene una sola función. Si algo no entra en esta tabla, va plano.
+| Elemento | Cómo va |
+|---|---|
+| **Tarjeta o panel** | Fondo blanco y línea fina, sin sombra |
+| **Dato principal** | Tarjeta petróleo con letra blanca. Una por pantalla |
+| **Recuadro dentro de una tarjeta** | Gris petróleo claro, sin línea ni sombra |
+| **Campo** | Fondo blanco y contorno |
+| **Botón principal** | Petróleo. Uno por paso |
+| **Botón secundario** | Blanco con contorno |
+| **Lo que va sobre una foto** (corazón, calificación) | Fondo liso, para que siempre se lea |
+| **Ventanas y globo del mapa** | Los únicos con sombra: están encima de la página |
 
-| Estilo | Para qué | Dónde está |
-|---|---|---|
-| **Bento grid** | Mostrar primero el dato más importante y lo demás alrededor | Portada, resúmenes, cifras y galería de fotos |
-| **Neumorfismo** | Decir qué se toca y dónde se escribe | Sobresalen paneles, tarjetas y botones. Quedan hundidos los campos, los calendarios, las barras de avance y un panel dentro de otro |
-| **Glassmorphism** | Que algo flote sin tapar lo de atrás | Barra de pestañas en celular, corazón y calificación sobre la foto, precio con botón en la ficha, fondo de las ventanas |
-| **Parallax** | Dar profundidad a una foto grande | Solo en la portada web y en la foto principal de la ficha |
-| **Retroiluminación** | Que la foto se integre con la pantalla | Fotos de inmuebles: cada una proyecta a su alrededor su propio color |
+Las pantallas se arman en **bento**: primero el dato más importante, más grande, y lo demás alrededor.
 
-Reglas para que no se recargue:
+Dos efectos, cada uno en un solo lugar:
 
-- La luz viene siempre de arriba a la izquierda.
-- Nunca hay dos relieves encimados: lo que va dentro de un panel es plano o hundido.
-- El vidrio no lleva textos largos. En Android es casi opaco, porque el desenfoque consume mucho y el texto debe leerse igual.
-- En la web, el parallax se apaga si la persona pidió menos movimiento en su dispositivo.
-- Un botón principal por paso; los demás son secundarios o de texto.
+- **Movimiento suave:** la foto de la portada web. Se apaga si la persona pidió menos movimiento.
+- **Luz de color:** la foto principal de cada ficha.
+
+Reglas:
+
+- Nunca dos recursos en el mismo elemento: si lleva línea, no lleva sombra.
+- Nada tapa el contenido. Las pestañas y el precio van fijos abajo, de borde a borde. En el mapa, un precio que taparía a otro queda como punto hasta acercar.
+- Sin relieves ni vidrio: se probaron y recargaban la pantalla.
 
 ## Letra
 
@@ -56,7 +64,7 @@ Todo se mide en **8 px**, con 4 y 12 para ajustes finos.
 | 32 a 48 | Entre secciones |
 | 48 | Alto mínimo de todo lo que se toca |
 
-Esquinas: 12 y 16 en campos, botones y miniaturas; 24 en paneles; 32 en las ventanas que suben.
+Esquinas: 12 en campos y botones, 16 en miniaturas y recuadros, 20 en tarjetas, 24 en fotos grandes.
 
 ## Tema claro y oscuro
 
@@ -66,8 +74,8 @@ Hay tres opciones: **Automático** (sigue al dispositivo), **Claro** y **Oscuro*
 |---|---|---|---|
 | Principal | `#0f4c5c` | `#7fd0dd` | Botones, enlaces, lo elegido |
 | Acento | `#b5391a` | `#ff8f70` | Avisos y detalles, con medida |
-| Fondo | `#e9eff0` | `#0f1d22` | Página |
-| Superficie | `#f3f7f7` | `#16282f` | Paneles y tarjetas |
+| Fondo | `#f4f7f7` | `#0f1d22` | Página |
+| Superficie | `#ffffff` | `#16282f` | Paneles y tarjetas |
 | Texto | `#10272e` | `#eaf3f3` | |
 | Texto secundario | `#4b6066` | `#a5bbbf` | |
 
@@ -75,7 +83,7 @@ Verde, amarillo y rojo se usan solo para estados: listo, en espera, problema. Si
 
 ## Usarlo en una pantalla nueva
 
-**Web:** usa las clases que ya existen (`panel`, `kpis`, `linea`...); traen el relieve y el tema. Los tamaños y sombras salen de las variables, por ejemplo `var(--t5)` y `var(--relieve)`.
+**Web:** usa las clases que ya existen (`panel`, `kpis`, `linea`...); traen el fondo, la línea y el tema. Los tamaños y colores salen de las variables, por ejemplo `var(--t5)` y `var(--sup)`.
 
 **App:** arma la pantalla con las piezas de `base.jsx` y pide los colores al tema activo:
 

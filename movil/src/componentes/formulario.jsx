@@ -77,7 +77,7 @@ export function Ficha({ texto, activa, onPress, rol = 'button', icono }) {
       accessibilityRole={rol}
       aria-checked={rol === 'button' ? undefined : activa}
       accessibilityState={rol === 'button' ? { selected: activa } : { checked: activa }}
-      style={[estilos(C).ficha, activa && { backgroundColor: C.pri }]}
+      style={[estilos(C).ficha, activa && { backgroundColor: C.pri, borderColor: C.pri }]}
     >
       {icono && <Icono nombre={icono} tam={16} color={activa ? C.priT : C.pri} />}
       <Texto tam={14} peso={600} color={activa ? C.priT : C.tinta}>
@@ -149,7 +149,8 @@ const estilos = porTema((C) => ({
     paddingHorizontal: 16,
     borderRadius: 24,
     backgroundColor: C.sup,
-    boxShadow: C.relieveS,
+    borderWidth: 1,
+    borderColor: C.borde,
     justifyContent: 'center',
   },
 }));

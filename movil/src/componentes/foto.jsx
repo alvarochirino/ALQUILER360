@@ -1,9 +1,8 @@
-// Fotos con retroiluminación: cada una proyecta su propio color a su alrededor
+// Fotos. La principal de una ficha proyecta su propio color a su alrededor (useLuz)
 import { fotoLiviana } from '@alquiler360/compartido/catalogos.js';
 import { colorDeLuz } from '@alquiler360/compartido/luz.js';
 import { Image } from 'expo-image';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
-import { StyleSheet, View } from 'react-native';
 import { urlFoto } from '../datos/api';
 import { medirColor } from '../datos/luz';
 import { useColores } from './tema';
@@ -25,34 +24,28 @@ const escuchar = (avisar) => {
   oyentes.add(avisar);
   return () => oyentes.delete(avisar);
 };
-const LUZ = { m: ['0 8px 32px', 0.5], s: ['0 4px 12px', 0.4] };
-/** Sombra del color de la foto. tam: 'm' para una foto principal, 's' para una miniatura. */
-export function useLuz(foto, tam) {
-  const url = tam ? urlFoto(fotoLiviana(foto)) : '';
+/** Sombra del color de la foto principal de una ficha. */
+export function useLuz(foto) {
+  const url = urlFoto(fotoLiviana(foto));
   const leer = useCallback(() => colores.get(url) || '', [url]);
   const color = useSyncExternalStore(escuchar, leer, leer);
   useEffect(() => {
     medir(url);
   }, [url]);
-  return color ? `${LUZ[tam][0]} rgba(${color}, ${LUZ[tam][1]})` : undefined;
+  return color ? `0 8px 32px rgba(${color}, 0.45)` : undefined;
 }
 
 /** grande: la foto completa, para la galería. En tarjetas y miniaturas va la liviana. */
-export function Foto({ foto, etiqueta, luz, grande, style }) {
+export function Foto({ foto, etiqueta, grande, style }) {
   const C = useColores();
-  const boxShadow = useLuz(foto, luz);
-  const imagen = (estilo) => (
+  return (
     <Image
       source={urlFoto(grande ? foto : fotoLiviana(foto))}
       accessibilityLabel={etiqueta}
       accessible={!!etiqueta}
       contentFit="cover"
       transition={200}
-      style={[{ backgroundColor: C.sup2 }, estilo]}
+      style={[{ backgroundColor: C.sup2 }, style]}
     />
-  );
-  if (!luz) return imagen(style);
-  return (
-    <View style={[style, { boxShadow }]}>{imagen([StyleSheet.absoluteFill, { borderRadius: StyleSheet.flatten(style).borderRadius || 0 }])}</View>
   );
 }

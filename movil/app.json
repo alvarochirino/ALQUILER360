@@ -7,7 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#e9eff0",
+    "backgroundColor": "#f4f7f7",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "bo.alquiler360.app",

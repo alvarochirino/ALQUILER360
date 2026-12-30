@@ -13,7 +13,12 @@ El archivo `.env` no se sube, porque tiene claves. Ya está excluido.
 ## 2. Crear el proyecto
 
 1. En [railway.com](https://railway.com): **New Project > Deploy from GitHub repo** y elige tu repositorio. El primer intento fallará con el mensaje "Falta DATABASE_URL"; es normal.
-2. En el mismo proyecto: **+ New > Database > PostgreSQL**.
+2. Si Railway propone tres servicios (`backend`, `frontend` y `compartido`), deja solo `@alquiler360/backend` y elimina los otros dos: ese servicio entrega también la web. En sus **Settings** pon:
+   - **Root Directory**: vacío (la carpeta principal).
+   - **Build Command**: `npm run build`
+   - **Start Command**: `npm start`
+   - **Watch Paths**: vacío, para que publique también los cambios de `frontend/` y `compartido/`.
+3. En el mismo proyecto: **+ New > Database > PostgreSQL**.
 
 ## 3. Variables
 

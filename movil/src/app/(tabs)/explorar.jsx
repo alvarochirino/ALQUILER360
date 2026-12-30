@@ -4,10 +4,8 @@ import { libre, porDias } from '@alquiler360/compartido/estadias.js';
 import { sumaDias } from '@alquiler360/compartido/fechas.js';
 import { bs, fecha } from '@alquiler360/compartido/formato.js';
 import { router } from 'expo-router';
-import { use, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { FlatList, Pressable, ScrollView, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { EspacioBarra } from '../../componentes/barra';
 import { Acciones, Boton, Chip, Foto, Gris, Icono, Texto, Vacio } from '../../componentes/base';
 import { Calendario } from '../../componentes/calendario';
 import { Campo, Ficha, Opciones, aNumero } from '../../componentes/formulario';
@@ -22,7 +20,6 @@ const DIAS_BUSQUEDA = 365;
 
 export default function Explorar() {
   const C = useColores();
-  const abajo = use(EspacioBarra) + useSafeAreaInsets().bottom + 32;
   const { d, precioVisto, soloPorDias } = useMisDatos();
   const { abrir } = useHoja();
   const favoritos = useFavoritos();
@@ -62,7 +59,7 @@ export default function Explorar() {
       data={lista}
       keyExtractor={(p) => p.id}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ padding: 16, paddingBottom: abajo, gap: 24, width: '100%', maxWidth: 720, alignSelf: 'center' }}
+      contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 24, width: '100%', maxWidth: 720, alignSelf: 'center' }}
       renderItem={({ item }) => <Tarjeta p={item} noche={noche} guardado={favoritos.includes(item.id)} />}
       ListHeaderComponent={
         <View style={{ gap: 8 }}>
@@ -179,10 +176,17 @@ function Tarjeta({ p, noche, guardado }) {
         accessibilityRole="button"
         accessibilityLabel={`${p.titulo}, ${bs(v.monto)} ${v.por}`}
         onPress={() => router.push(`/ficha/${p.id}`)}
-        style={({ pressed }) => ({ backgroundColor: C.sup, borderRadius: 24, padding: 8, boxShadow: pressed ? C.hundido : C.relieve })}
+        style={({ pressed }) => ({
+          backgroundColor: C.sup,
+          borderRadius: 20,
+          borderWidth: 1,
+          borderColor: C.linea,
+          overflow: 'hidden',
+          opacity: pressed ? 0.8 : 1,
+        })}
       >
-        <Foto foto={p.fotos[0]} luz="m" style={{ width: '100%', aspectRatio: 16 / 10, borderRadius: 16 }} />
-        <View style={{ padding: 12, paddingTop: 20, gap: 8 }}>
+        <Foto foto={p.fotos[0]} style={{ width: '100%', aspectRatio: 16 / 10 }} />
+        <View style={{ padding: 16, gap: 8 }}>
           <Texto>
             <Texto peso={700} tam={24}>
               {bs(v.monto)}
@@ -201,7 +205,7 @@ function Tarjeta({ p, noche, guardado }) {
           </View>
         </View>
       </Pressable>
-      <Corazon id={p.id} guardado={guardado} style={{ position: 'absolute', top: 16, right: 16 }} />
+      <Corazon id={p.id} guardado={guardado} style={{ position: 'absolute', top: 12, right: 12 }} />
     </View>
   );
 }

@@ -30,7 +30,7 @@ export function Acceso() {
   return (
     <Pantalla>
       <View style={{ justifyContent: 'flex-end', minHeight: 256, padding: 24, gap: 8, borderRadius: 24 }}>
-        <Foto foto={destacado?.fotos[0]} luz="m" style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
+        <Foto foto={destacado?.fotos[0]} style={[StyleSheet.absoluteFill, { borderRadius: 24 }]} />
         <View style={[StyleSheet.absoluteFill, { borderRadius: 24, backgroundColor: 'rgba(6, 34, 43, 0.68)' }]} />
         <View>
           <Icono nombre="house" color="#ff7a59" tam={32} />

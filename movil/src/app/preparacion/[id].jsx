@@ -76,7 +76,8 @@ export default function Preparacion() {
               gap: 12,
               minHeight: 56,
               backgroundColor: t.hecha ? C.okF : C.sup,
-              boxShadow: t.hecha ? undefined : C.relieveS, // al completarla deja de sobresalir
+              borderWidth: 1,
+              borderColor: t.hecha ? 'transparent' : C.linea,
               borderRadius: 16,
               padding: 16,
             }}

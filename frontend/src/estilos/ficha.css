@@ -11,7 +11,7 @@
 .gal-g {
   padding: 0;
   border: 0;
-  border-radius: 32px;
+  border-radius: 24px;
   overflow: hidden;
   background: none;
 }
@@ -47,11 +47,11 @@
   height: 100%;
   object-fit: cover;
 }
-.gal-m [aria-pressed="true"] {
+.gal-m [aria-pressed='true'] {
   outline: 3px solid var(--ac-f);
   outline-offset: -3px;
 }
-.gal-m [aria-pressed="true"] img {
+.gal-m [aria-pressed='true'] img {
   opacity: 0.8;
 }
 .fi-cols {
@@ -90,7 +90,6 @@
   top: 88px;
 }
 .caja {
-  border-radius: 24px;
   padding: 24px;
   display: grid;
   gap: 8px;
@@ -199,12 +198,12 @@ summary {
   cursor: pointer;
 }
 summary::before {
-  content: "+";
+  content: '+';
   width: 24px;
   font-size: var(--t4);
 }
 details[open] summary::before {
-  content: "−";
+  content: '−';
 }
 summary em {
   margin-left: auto;

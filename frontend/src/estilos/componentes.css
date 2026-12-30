@@ -19,12 +19,6 @@
   background: var(--pri);
   color: var(--pri-t);
 }
-.b.sec {
-  border-color: transparent;
-}
-.b.sec:hover {
-  border-color: var(--pri);
-}
 .b.txt {
   color: var(--pri);
   padding-inline: 8px;
@@ -113,8 +107,6 @@
   font-weight: 600;
 }
 .panel {
-  background: var(--sup);
-  border-radius: 24px;
   padding: clamp(16px, 2vw, 24px);
   display: grid;
   gap: 16px;
@@ -188,12 +180,13 @@
 }
 /* Clave temporal que Administración copia o dicta */
 .clave-t {
-  font: 700 24px/1.4 ui-monospace, monospace;
+  font:
+    700 24px/1.4 ui-monospace,
+    monospace;
   letter-spacing: 0.08em;
   text-align: center;
   padding: 16px;
   border-radius: 16px;
-  background: var(--sup);
   user-select: all;
   overflow-wrap: anywhere;
 }

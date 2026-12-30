@@ -1,4 +1,4 @@
-// Línea gráfica de la app: los mismos colores, letra y profundidad de la web (frontend/src/estilos/variables.css).
+// Línea gráfica de la app: los mismos colores y letra de la web (frontend/src/estilos/variables.css).
 // La guía completa está en docs/8-DISENO.md
 import * as SecureStore from 'expo-secure-store';
 import { useSyncExternalStore } from 'react';
@@ -7,12 +7,6 @@ import { Appearance, Platform, StyleSheet, useColorScheme } from 'react-native';
 export const LETRA = { 400: 'Figtree_400Regular', 600: 'Figtree_600SemiBold', 700: 'Figtree_700Bold' };
 export const RADIO = 16;
 
-/** Relieve: la luz viene de arriba a la izquierda. */
-const profundidad = (sombra, brillo) => ({
-  relieve: `6px 6px 16px ${sombra}, -6px -6px 16px ${brillo}`,
-  relieveS: `2px 2px 6px ${sombra}, -2px -2px 6px ${brillo}`,
-  hundido: `inset 2px 2px 6px ${sombra}, inset -2px -2px 6px ${brillo}`,
-});
 /** tono: color de texto y de fondo por estado (compartido/estados.js). */
 const conTonos = (c) => ({
   ...c,
@@ -20,13 +14,13 @@ const conTonos = (c) => ({
 });
 const PALETAS = {
   light: conTonos({
-    fondo: '#e9eff0', // fondo de la pantalla
-    sup: '#f3f7f7', // paneles y tarjetas
-    sup2: '#dae5e7', // etiquetas y avisos
-    campo: '#e3ebec', // donde se escribe
+    fondo: '#f4f7f7', // fondo de la pantalla
+    sup: '#ffffff', // paneles y tarjetas
+    sup2: '#e8f0f1', // etiquetas y avisos
+    campo: '#ffffff', // donde se escribe
     tinta: '#10272e',
     gris: '#4b6066',
-    linea: '#cfdcde',
+    linea: '#dde6e8',
     borde: '#7d959b',
     pri: '#0f4c5c',
     priT: '#ffffff',
@@ -40,17 +34,13 @@ const PALETAS = {
     espF: '#faeac4',
     mal: '#a02616',
     malF: '#fbddd6',
-    vidrio: 'rgba(243, 247, 247, 0.8)',
-    vidrioFirme: 'rgba(243, 247, 247, 0.95)',
-    vidrioB: 'rgba(255, 255, 255, 0.8)',
-    flota: '0 8px 32px rgba(15, 76, 92, 0.18)',
-    ...profundidad('rgba(185, 200, 203, 0.6)', '#ffffff'),
+    flota: '0 12px 40px rgba(15, 44, 53, 0.2)', // única sombra: para lo que está encima de la pantalla
   }),
   dark: conTonos({
     fondo: '#0f1d22',
     sup: '#16282f',
     sup2: '#1f3740',
-    campo: '#0b171b',
+    campo: '#0f1d22',
     tinta: '#eaf3f3',
     gris: '#a5bbbf',
     linea: '#29424a',
@@ -67,11 +57,7 @@ const PALETAS = {
     espF: '#43340f',
     mal: '#ff9f90',
     malF: '#4b1f19',
-    vidrio: 'rgba(18, 35, 42, 0.8)',
-    vidrioFirme: 'rgba(18, 35, 42, 0.96)',
-    vidrioB: 'rgba(255, 255, 255, 0.12)',
     flota: '0 8px 32px rgba(0, 0, 0, 0.5)',
-    ...profundidad('rgba(5, 13, 16, 0.7)', 'rgba(31, 54, 63, 0.5)'),
   }),
 };
 

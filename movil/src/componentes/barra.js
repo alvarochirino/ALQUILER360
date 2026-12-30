@@ -1,5 +1,5 @@
 import { createContext } from 'react';
 
-/** Espacio que tapa la barra de pestañas flotante. Las pantallas sin pestañas no la tienen. */
-export const EspacioBarra = createContext(0);
+/** true en las pantallas con pestañas abajo: ellas ya dejan libre el borde del teléfono. */
+export const EspacioBarra = createContext(false);
 export const ALTO_BARRA = 72;

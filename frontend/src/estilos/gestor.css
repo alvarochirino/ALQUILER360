@@ -28,8 +28,8 @@
 .cal span {
   font-size: var(--t6);
   line-height: 32px;
-  border-radius: 12px;
-  background: var(--campo);
+  border-radius: 8px;
+  background: var(--sup2);
 }
 .cal .pas {
   background: none;
@@ -64,7 +64,6 @@
   font: inherit;
   font-weight: 600;
   color: inherit;
-  border: 0;
   border-radius: 16px;
 }
 .tarea:disabled {
@@ -86,15 +85,15 @@
   height: 17px;
   visibility: hidden;
 }
-.tarea[aria-pressed="true"] {
+.tarea[aria-pressed='true'] {
   background: var(--ok-f);
 }
-.tarea[aria-pressed="true"] i {
+.tarea[aria-pressed='true'] i {
   background: var(--ok);
   border-color: var(--ok);
   color: var(--bg);
 }
-.tarea[aria-pressed="true"] i .i {
+.tarea[aria-pressed='true'] i .i {
   visibility: visible;
 }
 .insumos {
@@ -113,7 +112,7 @@
   font: inherit;
   font-size: var(--t5);
   color: var(--ink);
-  background: var(--bg);
+  background: var(--campo);
   border: 1px solid var(--borde);
   border-radius: 12px;
 }
@@ -121,7 +120,7 @@
   color: var(--mal);
 }
 .linea.nuevo b::after {
-  content: "";
+  content: '';
   display: inline-block;
   width: 9px;
   height: 9px;
@@ -133,6 +132,6 @@
   margin: 0;
 }
 input[readonly] {
-  background: var(--sup) !important;
+  background: var(--sup2) !important;
   color: var(--gris) !important;
 }

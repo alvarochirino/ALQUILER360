@@ -2,8 +2,7 @@
 dialog {
   border: 0;
   padding: 0;
-  border-radius: 24px;
-  background: var(--sup);
+  border-radius: 20px;
   color: var(--ink);
   width: min(620px, calc(100vw - 32px));
   max-height: min(88dvh, 860px);
@@ -40,17 +39,27 @@ dialog.grande {
   gap: 12px;
   align-content: start;
 }
+.d-cu:has(> .d-pie) {
+  padding-bottom: 0;
+}
 .d-cu .filtros {
   padding: 0;
 }
+/* La ventana ya lleva el título */
+.d-cu .fil-cab :is(h1, h2, h3) {
+  display: none;
+}
+.d-cu .fil-cab:not(:has(button)) {
+  display: none;
+}
 .d-pie {
   position: sticky;
-  bottom: -22px;
+  bottom: 0;
+  z-index: 1;
   background: var(--sup);
-  padding: 12px 0;
+  padding: 12px 0 16px;
   display: flex;
   gap: 8px;
-  margin-bottom: -24px;
 }
 .d-pie .pri {
   flex: 1;

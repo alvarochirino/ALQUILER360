@@ -102,6 +102,6 @@ const Flecha = ({ nombre, etiqueta, onPress, oculta }) => (
   </Pressable>
 );
 const estilos = porTema((C) => ({
-  caja: { backgroundColor: C.campo, boxShadow: C.hundido, borderRadius: 16, padding: 8, gap: 8 },
+  caja: { backgroundColor: C.sup2, borderRadius: 16, padding: 8, gap: 8 },
   dia: { width: `${100 / 7}%`, height: 40, alignItems: 'center', justifyContent: 'center' },
 }));

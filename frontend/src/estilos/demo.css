@@ -221,7 +221,7 @@
 .telefono .mapa,
 .telefono .flota,
 .telefono #hueco,
-.telefono [data-qid="hueco"] {
+.telefono [data-qid='hueco'] {
   display: none !important;
 }
 .telefono .ex-lista {
@@ -277,7 +277,7 @@ tr.foco,
   padding-top: 16px;
 }
 .ciclo u::after {
-  content: "→";
+  content: '→';
   display: block;
   font-size: var(--t3);
   line-height: 1;
@@ -377,7 +377,7 @@ tr.foco,
   font-size: var(--t4);
   font-weight: 800;
 }
-.estados [aria-pressed="true"] {
+.estados [aria-pressed='true'] {
   background: var(--pri);
   border-color: var(--pri);
   color: var(--pri-t);
@@ -435,7 +435,7 @@ tr.foco,
     padding: 0;
   }
   .ciclo u::after {
-    content: "↓";
+    content: '↓';
   }
   .man-g {
     grid-template-columns: minmax(0, 1.3fr) 318px;

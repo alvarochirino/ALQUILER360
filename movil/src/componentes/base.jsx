@@ -1,6 +1,6 @@
 // Piezas de todas las pantallas. Dónde va cada estilo: docs/8-DISENO.md
 import { Children, createContext, use, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, KeyboardAvoidingView, Platform, Pressable, RefreshControl, View } from 'react-native';
+import { ActivityIndicator, KeyboardAvoidingView, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTienda } from '../datos/tienda';
 import { EspacioBarra } from './barra';
@@ -8,7 +8,6 @@ import { Foto } from './foto';
 import { useHoja } from './hoja';
 import { RADIO, porTema, useColores } from './tema';
 import { Gris, Icono, Texto, Titulo } from './texto';
-import { Vidrio } from './vidrio';
 
 export * from './texto';
 export { Foto };
@@ -16,15 +15,13 @@ export { Foto };
 export const ALTO_CABECERA = 56; // barra superior, para que el teclado no tape los campos
 /**
  * Pantalla con desplazamiento. Al tirar hacia abajo se actualizan los datos.
- * @param pie botones que flotan abajo
- * @param portada (y) => contenido, con y = cuánto se bajó, para moverlo a otra velocidad
+ * @param pie botones fijos abajo
  */
-export function Pantalla({ children, pie, portada }) {
+export function Pantalla({ children, pie }) {
   const C = useColores();
   const e = estilos(C);
   const { refrescar } = useTienda();
   const [girando, setGirando] = useState(false);
-  const [y] = useState(() => new Animated.Value(0));
   const { top, bottom } = useSafeAreaInsets();
   const barra = use(EspacioBarra);
   const actualizar = async () => {
@@ -34,19 +31,16 @@ export function Pantalla({ children, pie, portada }) {
   };
   return (
     <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={top + ALTO_CABECERA} style={{ flex: 1, backgroundColor: C.fondo }}>
-      <Animated.ScrollView
+      <ScrollView
         keyboardShouldPersistTaps="handled"
-        onScroll={portada && Animated.event([{ nativeEvent: { contentOffset: { y } } }], { useNativeDriver: Platform.OS !== 'web' })}
-        scrollEventThrottle={16}
-        contentContainerStyle={[e.pantalla, { paddingBottom: barra + bottom + (pie ? 112 : 32) }]}
+        contentContainerStyle={[e.pantalla, { paddingBottom: pie ? 32 : barra ? 32 : bottom + 32 }]}
         refreshControl={<RefreshControl refreshing={girando} onRefresh={actualizar} colors={[C.pri]} tintColor={C.pri} />}
       >
-        {portada?.(y)}
         {children}
-      </Animated.ScrollView>
+      </ScrollView>
       {pie && (
-        <View style={[e.pie, { bottom: bottom + 16 }]} pointerEvents="box-none">
-          <Vidrio style={e.vidrio}>{pie}</Vidrio>
+        <View style={[e.pie, { paddingBottom: bottom + 12 }]}>
+          <View style={e.pieInterior}>{pie}</View>
         </View>
       )}
     </KeyboardAvoidingView>
@@ -85,8 +79,8 @@ export function Boton({ texto, tipo = 'pri', icono, onPress, desactivado, etique
       accessibilityState={{ busy: ocupado, disabled: !!desactivado }}
       style={({ pressed }) => [
         e.boton,
-        { backgroundColor: fondo, opacity: desactivado ? 0.5 : pressed && tipo !== 'sec' ? 0.8 : 1 },
-        tipo === 'txt' ? { paddingHorizontal: 8 } : { boxShadow: pressed ? C.hundido : C.relieveS },
+        { backgroundColor: fondo, borderColor: tipo === 'sec' ? C.borde : 'transparent', opacity: desactivado ? 0.5 : pressed ? 0.75 : 1 },
+        tipo === 'txt' && { paddingHorizontal: 8 },
       ]}
     >
       {ocupado ? <ActivityIndicator color={letra} size="small" /> : icono && <Icono nombre={icono} tam={20} color={letra} />}
@@ -129,7 +123,7 @@ export function Fila({ t, v, tono }) {
 }
 
 const EnPanel = createContext(false);
-/** Superficie en relieve. Dentro de otro panel queda hundida: nunca hay dos relieves encimados. */
+/** Tarjeta blanca con línea fina. Dentro de otra es un recuadro de color: nunca una tarjeta sobre otra. */
 export function Panel({ titulo, children, style }) {
   const e = estilos(useColores());
   const dentro = use(EnPanel);
@@ -180,7 +174,7 @@ export function Linea({ titulo, texto, icono, foto, chip, derecha, onPress, resa
   const dentro = use(EnPanel);
   const cuerpo = (
     <>
-      {foto !== undefined && <Foto foto={foto} luz="s" style={{ width: 64, height: 64, borderRadius: 16 }} />}
+      {foto !== undefined && <Foto foto={foto} style={{ width: 64, height: 64, borderRadius: 16 }} />}
       {icono && (
         <View style={e.icono}>
           <Icono nombre={icono} tam={20} color={C.pri} />
@@ -198,11 +192,7 @@ export function Linea({ titulo, texto, icono, foto, chip, derecha, onPress, resa
   const estilo = [e.linea, !dentro && e.tarjeta, resaltada && { borderLeftWidth: 4, borderColor: C.acF }];
   if (!onPress) return <View style={estilo}>{cuerpo}</View>;
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [estilo, pressed && (dentro ? { opacity: 0.6 } : { boxShadow: C.hundido })]}
-    >
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [estilo, pressed && { opacity: 0.6 }]}>
       {cuerpo}
     </Pressable>
   );
@@ -251,7 +241,7 @@ export function Avance({ parte }) {
   const C = useColores();
   return (
     <View
-      style={{ height: 12, borderRadius: 6, backgroundColor: C.campo, boxShadow: C.hundido, padding: 2 }}
+      style={{ height: 12, borderRadius: 6, backgroundColor: C.sup2, padding: 2 }}
       accessibilityRole="progressbar"
       aria-valuenow={Math.round(parte * 100)}
     >
@@ -277,23 +267,20 @@ export function Vacio({ icono, titulo, texto, children }) {
 
 const estilos = porTema((C) => ({
   pantalla: { padding: 16, gap: 24, width: '100%', maxWidth: 720, alignSelf: 'center' },
-  pie: { position: 'absolute', left: 16, right: 16, alignItems: 'center' },
-  vidrio: {
+  pie: { paddingHorizontal: 16, paddingTop: 12, alignItems: 'center', backgroundColor: C.sup, borderTopWidth: 1, borderColor: C.linea },
+  pieInterior: {
     width: '100%',
     maxWidth: 688,
-    borderRadius: 24,
-    paddingVertical: 12,
-    paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 16,
-    boxShadow: C.flota,
   },
   boton: {
     minHeight: 48,
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderRadius: 16,
+    borderRadius: 12,
+    borderWidth: 1,
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
@@ -302,12 +289,12 @@ const estilos = porTema((C) => ({
   chip: { borderRadius: 16, paddingHorizontal: 12, paddingVertical: 4, alignSelf: 'flex-start' },
   fila: { flexDirection: 'row', justifyContent: 'space-between', gap: 16, paddingVertical: 4 },
   total: { borderTopWidth: 1, borderColor: C.linea, marginTop: 8, paddingTop: 12 },
-  panel: { backgroundColor: C.sup, borderRadius: 24, padding: 16, gap: 16, boxShadow: C.relieve },
-  interior: { backgroundColor: C.campo, borderRadius: 16, boxShadow: C.hundido },
+  panel: { backgroundColor: C.sup, borderRadius: 20, borderWidth: 1, borderColor: C.linea, padding: 16, gap: 16 },
+  interior: { backgroundColor: C.sup2, borderRadius: 16, borderColor: 'transparent' },
   linea: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 48, paddingVertical: 4 },
-  tarjeta: { backgroundColor: C.sup, borderRadius: 16, padding: 16, paddingVertical: 16, boxShadow: C.relieveS },
+  tarjeta: { backgroundColor: C.sup, borderRadius: 16, padding: 16, paddingVertical: 16, borderWidth: 1, borderColor: C.linea },
   icono: { width: 40, height: 40, borderRadius: 12, backgroundColor: C.sup2, alignItems: 'center', justifyContent: 'center' },
-  kpi: { flexGrow: 1, flexBasis: '40%', backgroundColor: C.sup, borderRadius: 24, padding: 16, gap: 4, boxShadow: C.relieve },
-  kpiGrande: { flexBasis: '100%', backgroundColor: C.marca, padding: 24 },
-  vacio: { width: 80, height: 80, borderRadius: 40, backgroundColor: C.sup, alignItems: 'center', justifyContent: 'center', boxShadow: C.relieve },
+  kpi: { flexGrow: 1, flexBasis: '40%', backgroundColor: C.sup, borderRadius: 20, borderWidth: 1, borderColor: C.linea, padding: 16, gap: 4 },
+  kpiGrande: { flexBasis: '100%', backgroundColor: C.marca, borderColor: 'transparent', padding: 24 },
+  vacio: { width: 80, height: 80, borderRadius: 40, backgroundColor: C.sup2, alignItems: 'center', justifyContent: 'center' },
 }));

@@ -1,13 +1,13 @@
 /*
-  Dónde se usa cada estilo:
-  1. Relieve (neumorfismo): lo que agrupa o se toca sobresale; donde se escribe o se mide se hunde.
-  2. Vidrio (glassmorphism): solo lo que flota sobre fotos, mapa o contenido.
-  3. Retroiluminación: cada foto proyecta su color. Lo calcula nucleo/luz.js.
-  4. Paralaje: la portada y la foto principal de una ficha.
-  La cuadrícula bento está junto a cada pantalla: portada.css, ficha.css y gestion.css.
+  Una sola superficie de marca: tarjeta lisa, línea fina, sin sombra. Cada elemento lleva UN recurso:
+  1. Tarjeta: fondo --sup y línea --lin.
+  2. Recuadro dentro de una tarjeta: fondo --sup2, sin línea.
+  3. Campo: fondo --campo y contorno --borde.
+  4. Sombra (--flota): solo lo que de verdad está encima de la página (ventanas, globo del mapa, aviso).
+  Efectos, uno por foto: movimiento suave en la portada y luz de color en la foto principal de la ficha.
 */
 
-/* ---------- 1. Relieve */
+/* ---------- 1. Tarjetas */
 .panel,
 .caja,
 .kpi,
@@ -16,129 +16,110 @@
 .tar,
 .mio:not(.msj),
 .acc,
-.escalera li {
+.escalera li,
+.tarea,
+.procs a,
+.msj:not(.mio) {
   background: var(--sup);
-  box-shadow: var(--relieve);
+  border: 1px solid var(--lin);
+}
+.panel,
+.caja,
+.kpi,
+.premio,
+.tar,
+.mio:not(.msj),
+.acc {
+  border-radius: 20px;
+}
+/* Las tarjetas de color no necesitan línea */
+.kpi.g,
+.panel.opc,
+.acc.a1,
+.acc.a2,
+.escalera li.on,
+.tarea[aria-pressed='true'] {
+  border-color: transparent;
 }
 .b.sec,
-.seg [aria-pressed="true"],
-.tarea,
-.fav.suelto,
-.d-cab button,
-.procs a {
+.fav.suelto {
   background: var(--sup);
-  box-shadow: var(--relieve-s);
+  border: 1px solid var(--borde);
+}
+.b.sec:hover,
+.fav.suelto:hover {
+  background: var(--sup2);
+}
+.b.pri:hover {
+  background: color-mix(in srgb, var(--pri) 88%, var(--ink));
 }
 .b,
-.tarea,
 .tar,
-.acc,
-.fav {
+.acc {
   transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+    background 0.2s,
+    border-color 0.2s;
 }
-.b.pri {
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--pri) 32%, transparent);
+@media (hover: hover) {
+  .tar:hover,
+  a.acc:hover:not(.a1, .a2),
+  button.acc:hover:not(.a1, .a2) {
+    border-color: var(--pri);
+  }
 }
-.b.sec:active,
-.tarea[aria-pressed="true"],
-.fav.suelto:active {
-  box-shadow: var(--hundido);
-}
-.b.pri:active {
-  transform: translateY(1px);
-  box-shadow: none;
-}
-.campo input,
-.campo select,
-textarea,
-.escribe input,
-.busca input,
-.insumos input,
+
+/* ---------- 2. Recuadros dentro de una tarjeta: nunca una tarjeta sobre otra */
 .seg,
 .avance,
 .barra,
 .deuda,
 .cita,
-.pts i:not(.on) {
-  background: var(--campo);
-  box-shadow: var(--hundido);
-}
-@media (hover: hover) {
-  .tar:hover,
-  a.acc:hover,
-  button.acc:hover {
-    transform: translateY(-4px);
-  }
+.clave-t,
+.cambio,
+.d-cab button,
+.pts i:not(.on),
+:is(.panel, .caja, dialog) :is(.panel:not(.opc), .tic, .premio) {
+  background: var(--sup2);
+  border-color: transparent;
 }
 
-/* ---------- 2. Vidrio */
-#barra,
-#tabs,
-.buscador,
-.zona-m,
-.fav:not(.suelto),
-.cta-m,
+/* ---------- 3. Sobre una foto: fondo liso, para que siempre se lea */
 .sello,
-.leaflet-popup-content-wrapper,
-.leaflet-bar a {
-  background: var(--vidrio) !important;
-  -webkit-backdrop-filter: var(--desenfoque);
-  backdrop-filter: var(--desenfoque);
-  border: 1px solid var(--vidrio-b);
+.fav:not(.suelto),
+.qx,
+.fe .chico {
+  background: var(--sup);
+  color: var(--ink);
 }
-#tabs,
-.buscador,
+
+/* ---------- 4. Lo que está encima de la página */
+dialog,
 .zona-m,
-.cta-m {
+.leaflet-popup-content-wrapper {
+  background: var(--sup);
   box-shadow: var(--flota);
 }
-dialog {
-  box-shadow: var(--flota);
+.leaflet-popup-tip,
+.leaflet-bar a {
+  background: var(--sup) !important;
 }
 dialog::backdrop {
-  background: light-dark(#0f2c3566, #02090bb3);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-@media (prefers-reduced-transparency: reduce) {
-  :root {
-    --vidrio: var(--sup);
-    --desenfoque: none;
-  }
+  background: light-dark(#0f2c3580, #02090bbf);
 }
 
-/* ---------- 3. Retroiluminación */
+/* ---------- Fotos */
 #vista img,
 #dlg img {
   background: var(--sup2);
 }
+/* Luz de color: solo la foto principal de una ficha. La calcula nucleo/luz.js */
 [data-luz] {
-  box-shadow: 0 12px 40px -4px light-dark(rgba(var(--luz), 0.5), rgba(var(--luz), 0.55));
-  transition: box-shadow 0.6s;
+  box-shadow: 0 12px 40px -8px rgba(var(--luz), 0.45);
 }
-/* Fotos chicas y las que llenan su tarjeta: una luz más corta */
-.con-l [data-luz],
-.fotos [data-luz],
-.fm[data-luz],
-.mio [data-luz],
-.mini [data-luz] {
-  box-shadow: 0 6px 20px -2px light-dark(rgba(var(--luz), 0.45), rgba(var(--luz), 0.5));
-}
-.gal-m [data-luz],
-.fe [data-luz],
-.visor [data-luz],
-.pop [data-luz],
-.acc [data-luz] {
-  box-shadow: none;
-}
-
-/* ---------- 4. Paralaje: solo si el navegador lo hace sin trabar y la persona acepta movimiento */
+/* Movimiento suave: solo la portada, si el navegador lo hace sin trabar y la persona lo acepta */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .porta img,
-    .gal-g img {
+    .porta img {
       animation: profundidad linear both;
       animation-timeline: scroll(root);
       animation-range: 0 640px;
@@ -147,9 +128,9 @@ dialog::backdrop {
 }
 @keyframes profundidad {
   from {
-    transform: scale(1.01);
+    transform: scale(1.12) translateY(-4%);
   }
   to {
-    transform: translateY(12%) scale(1.12);
+    transform: scale(1.12) translateY(4%);
   }
 }

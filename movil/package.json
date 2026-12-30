@@ -7,7 +7,6 @@
     "@expo-google-fonts/figtree": "^0.4.1",
     "eslint-config-expo": "~58.0.4",
     "expo": "~58.1.5",
-    "expo-blur": "~58.0.7",
     "expo-constants": "~58.0.16",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.12",

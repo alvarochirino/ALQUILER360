@@ -15,7 +15,7 @@ textarea,
   font-size: var(--t5);
   font-weight: 400;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--campo);
   border: 1px solid var(--borde);
   border-radius: 12px;
   min-height: 48px;
@@ -86,7 +86,7 @@ legend {
 .col2 legend {
   grid-column: 1/-1;
 }
-/* Opciones: un canal hundido con la elegida en relieve */
+/* Opciones: la elegida lleva el color principal */
 .seg {
   display: inline-flex;
   flex-wrap: wrap;
@@ -104,8 +104,9 @@ legend {
   font-size: var(--t6);
   font-weight: 600;
 }
-.seg [aria-pressed="true"] {
-  color: var(--pri);
+.seg [aria-pressed='true'] {
+  background: var(--pri);
+  color: var(--pri-t);
 }
 .par {
   display: grid;

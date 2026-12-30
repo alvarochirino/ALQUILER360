@@ -8,7 +8,8 @@
   gap: 12px;
   height: 64px;
   padding: 0 clamp(16px, 2.5vw, 24px);
-  border-width: 0 0 1px !important;
+  background: var(--sup);
+  border-bottom: 1px solid var(--lin);
 }
 #marca {
   display: flex;
@@ -69,8 +70,7 @@
   align-items: center;
   gap: 8px;
   background: var(--sup);
-  box-shadow: var(--relieve-s);
-  border: 0;
+  border: 1px solid var(--lin);
   border-radius: 99px;
   padding: 4px 16px 4px 8px;
   min-height: 48px;
@@ -80,10 +80,6 @@
 }
 #perfil .i {
   margin-left: 8px;
-}
-#perfil .av {
-  background: #ff7a59;
-  color: #2b0f07;
 }
 .av {
   display: grid;
@@ -106,6 +102,8 @@
   height: calc(100dvh - 64px);
   overflow: auto;
   padding: 16px 12px;
+  border-right: 1px solid var(--lin);
+  background: var(--sup);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -125,10 +123,9 @@
   background: var(--sup2);
 }
 #lado [aria-current] {
-  background: var(--pri) !important;
-  color: var(--pri-t);
-  font-weight: 600;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--pri) 32%, transparent);
+  background: var(--sup2);
+  color: var(--pri);
+  font-weight: 700;
 }
 #lado hr {
   width: 100%;

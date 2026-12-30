@@ -1,4 +1,4 @@
-// Cada foto ilumina su alrededor con su propio color (ver superficies.css). Se calcula una vez por foto.
+// La foto principal de una ficha ilumina su alrededor con su propio color (ver superficies.css). Se calcula una vez por foto.
 import { colorDeLuz } from '@alquiler360/compartido/luz.js';
 import { $$ } from './dom.js';
 
@@ -15,16 +15,15 @@ function medir(imagen) {
   for (let i = 0; i < data.length; i += 4) for (let c = 0; c < 3; c++) suma[c] += data[i + c];
   return colorDeLuz(...suma.map((x) => x / 64));
 }
-/** La luz va en la foto o, si su marco la recorta, en el marco. */
 function encender(imagen, color) {
-  const lugar = imagen.closest('[data-marco]') || imagen;
+  const lugar = imagen.closest('[data-marco]');
   lugar.style.setProperty('--luz', color);
   lugar.dataset.luz = '';
 }
 const direccion = (imagen) => imagen.getAttribute('src');
 
 function alCargar({ target: imagen }) {
-  if (imagen.tagName !== 'IMG' || !imagen.closest('#vista, #dlg') || direccion(imagen).endsWith('.svg')) return;
+  if (imagen.tagName !== 'IMG' || !imagen.closest('[data-marco]') || direccion(imagen).endsWith('.svg')) return;
   try {
     const clave = direccion(imagen);
     if (!colores.has(clave)) colores.set(clave, medir(imagen));
@@ -34,5 +33,5 @@ function alCargar({ target: imagen }) {
   }
 }
 /** Al volver a dibujar una pantalla, las fotos ya vistas aparecen iluminadas desde el primer momento. */
-export const iluminar = (raiz) => $$('img', raiz).forEach((n) => colores.has(direccion(n)) && encender(n, colores.get(direccion(n))));
+export const iluminar = (raiz) => $$('[data-marco] img', raiz).forEach((n) => colores.has(direccion(n)) && encender(n, colores.get(direccion(n))));
 export const conectarLuz = () => document.addEventListener('load', alCargar, true);

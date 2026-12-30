@@ -11,7 +11,7 @@ import { h, icono } from '../../nucleo/dom.js';
 export const vista = () => {
   const n = Object.values(estado.inmuebles).filter((p) => p.estado === 'publicado').length;
   return h`
-    <section class="porta" data-marco>
+    <section class="porta">
       <picture>
         <source media="(max-width: 600px)" srcset="img/portada-celular.jpg">
         <img src="img/portada.jpg" alt="Casa con jardín, piscina y pérgola al atardecer">
@@ -51,20 +51,23 @@ export const vista = () => {
         <span>${enDemo('Prueba cualquiera de los perfiles', 'Tus alquileres, pagos y mensajes')}</span>
       </button>
     </section>
-    ${esDemo() && h`
+    ${
+      esDemo() &&
+      h`
       <div class="acciones">
         ${enlace('manual', 'Ver el manual dinámico', 'sec', 'book-open')}
         ${enlace('datos', `Ver la base de ${Object.keys(estado.inmuebles).length} unidades`, 'sec', 'database')}
       </div>
-    `}
+    `
+    }
     <section>
       <h2>Disponibles ahora</h2>
       <div class="cards">
         ${Object.values(estado.inmuebles)
-    .filter((p) => p.estado === 'publicado')
-    .sort((a, b) => b.nota - a.nota)
-    .slice(0, 4)
-    .map(tarjetaInmueble)}
+          .filter((p) => p.estado === 'publicado')
+          .sort((a, b) => b.nota - a.nota)
+          .slice(0, 4)
+          .map(tarjetaInmueble)}
       </div>
     </section>
     <section>

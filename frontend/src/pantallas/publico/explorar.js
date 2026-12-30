@@ -15,6 +15,9 @@ import { $, crudo, h, icono } from '../../nucleo/dom.js';
 import { fotoMini } from '../../nucleo/fotos.js';
 import { filtrosActivos, panelFiltros, resultados } from './filtros.js';
 
+const ANCHO_PRECIO = 84; // px que ocupa una etiqueta de precio en el mapa
+const ALTO_PRECIO = 30;
+
 export let mapaExplorar = null;
 
 export let nodoMapa = null;
@@ -32,24 +35,25 @@ export const vista = () => {
             ${icono('search')}
             <input id="f_q" data-fil="q" type="search" placeholder="Zona, calle o característica" value="${ui.filtros.q}" aria-label="Buscar">
           </label>
-          ${boton('filtros', 'Filtros' + (filtrosActivos() ? ` (${filtrosActivos()})` : ''), 'solo-m', {}, 'sliders-horizontal')}
+          ${boton('filtros', 'Filtros' + (filtrosActivos() ? ` (${filtrosActivos()})` : ''), 'sec solo-m', {}, 'sliders-horizontal')}
+          ${boton('vermapa', 'Ver mapa', 'sec solo-cel', {}, 'map')}
         </div>
         <div class="ex-info">
           <h1 id="cuantos">${r.length} ${r.length === 1 ? 'inmueble' : 'inmuebles'}</h1>
           ${selector(
-      'f_orden',
-      'Ordenar por',
-      [
-        ['rec', 'Recomendados'],
-        ['menor', 'Menor precio'],
-        ['mayor', 'Mayor precio'],
-        ['nota', 'Mejor valorados'],
-        ['m2', 'Precio por m²'],
-        ['cerca', 'Cercanía al lugar elegido'],
-      ],
-      ui.filtros.orden,
-      'data-fil="orden"',
-    )}
+            'f_orden',
+            'Ordenar por',
+            [
+              ['rec', 'Recomendados'],
+              ['menor', 'Menor precio'],
+              ['mayor', 'Mayor precio'],
+              ['nota', 'Mejor valorados'],
+              ['m2', 'Precio por m²'],
+              ['cerca', 'Cercanía al lugar elegido'],
+            ],
+            ui.filtros.orden,
+            'data-fil="orden"',
+          )}
         </div>
         <div id="lista" class="lista">${listaResultados(r)}</div>
       </div>
@@ -60,10 +64,7 @@ export const vista = () => {
           <span>Buscar solo en esta zona</span>
         </label>
       </div>
-      <button type="button" class="b pri flota" data-a="vermapa">
-        ${icono(ui.vistaMapa ? 'list-checks' : 'map')}
-        <span>${ui.vistaMapa ? 'Ver lista' : 'Ver mapa'}</span>
-      </button>
+      ${ui.vistaMapa && boton('vermapa', 'Ver lista', 'pri flota', {}, 'list-checks')}
     </div>
   `;
 };
@@ -88,6 +89,7 @@ export const alMontar = () => {
     mapaExplorar = crearMapa(nodoMapa);
     mapaExplorar.setView([-17.778, -63.178], 13);
     marcas = L.layerGroup().addTo(mapaExplorar);
+    mapaExplorar.on('zoomend', despejar);
     mapaExplorar.on('moveend', () => {
       if (ui.filtros.enMapa && ruta().v === 'explorar') refrescarExplorar(true);
     });
@@ -101,6 +103,20 @@ export const alMontar = () => {
   }, 30);
   pintarMarcas();
 };
+
+/** Los precios no se tapan: el que caería encima de otro queda como punto hasta acercar el mapa. */
+function despejar() {
+  const puestos = [];
+  marcas.eachLayer((m) => {
+    const nodo = m.getElement?.();
+    if (!nodo?.classList.contains('precio')) return;
+    const { x, y } = mapaExplorar.latLngToLayerPoint(m.getLatLng());
+    const tapa = puestos.some(([a, b]) => Math.abs(a - x) < ANCHO_PRECIO && Math.abs(b - y) < ALTO_PRECIO);
+    nodo.classList.toggle('punto', tapa);
+    if (!tapa) puestos.push([x, y]);
+    m.setZIndexOffset(tapa ? 0 : 1000);
+  });
+}
 
 export function pintarMarcas(sel) {
   if (!mapaExplorar) return;
@@ -127,9 +143,10 @@ export function pintarMarcas(sel) {
   }
   const l = ui.filtros.cerca && LUGARES.find((x) => x[0] === ui.filtros.cerca);
   if (l) {
-    L.circle([l[3], l[2]], { radius: ui.filtros.km * 1000, color: '#e4572e', weight: 1.5, fillOpacity: 0.07 }).addTo(marcas);
+    L.circle([l[3], l[2]], { radius: ui.filtros.km * 1000, color: '#b5391a', weight: 1.5, fillOpacity: 0.07 }).addTo(marcas);
     L.marker([l[3], l[2]], { icon: pin(h`${icono(CATLUG[l[1]][0])}<span>${l[0]}</span>`, 'lugar') }).addTo(marcas);
   }
+  despejar();
 }
 
 /** Actualiza lista, filtros y mapa sin volver a dibujar la pantalla. */

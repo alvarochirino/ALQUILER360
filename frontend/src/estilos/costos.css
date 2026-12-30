@@ -5,8 +5,8 @@
   gap: 24px;
   align-items: end;
 }
-.calc input[type="range"] {
-  accent-color: #e4572e;
+.calc input[type='range'] {
+  accent-color: light-dark(#0f4c5c, #7fd0dd);
   height: 46px;
   width: 100%;
 }

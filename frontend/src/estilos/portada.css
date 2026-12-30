@@ -1,7 +1,7 @@
 /* Portada: foto principal con el buscador y cuadrícula bento */
 .porta {
   position: relative;
-  border-radius: 32px;
+  border-radius: 24px;
   overflow: hidden;
   min-height: clamp(480px, 48vw, 600px);
   display: grid !important;
@@ -21,6 +21,14 @@
   padding: clamp(16px, 3.4vw, 48px);
   padding-top: 240px;
   color: #fff;
+  z-index: 2;
+}
+/* Oscurece la foto entera donde va el texto */
+.porta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   background: linear-gradient(#06222b00 96px, #06222bd9 296px);
 }
 .porta h1 {
@@ -40,14 +48,11 @@
   gap: 16px;
   align-items: end;
   color: var(--ink);
+  background: var(--sup);
   padding: 16px;
   margin-top: 16px;
-  border-radius: 24px;
+  border-radius: 16px;
   max-width: 760px;
-}
-.buscador .b {
-  background: #b5391a;
-  color: #fff;
 }
 .accesos {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -60,8 +65,6 @@
   grid-template-rows: 1fr auto auto;
   gap: 4px;
   padding: 24px;
-  border-radius: 24px;
-  border: 0;
   text-align: left;
   text-decoration: none;
   overflow: hidden;
@@ -79,12 +82,14 @@
   width: 32px;
   height: 32px;
   color: var(--ac);
+  margin-bottom: 12px;
 }
 /* El principal ocupa cuatro casillas y lleva foto */
 .acc.a1 {
   grid-column: span 2;
   grid-row: span 2;
   color: #fff;
+  border: 0;
   padding: 32px;
 }
 .a1 img {
@@ -95,7 +100,7 @@
   object-fit: cover;
 }
 .a1::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -134,8 +139,10 @@
   gap: 24px;
 }
 @media (min-width: 901px) {
-  .porta-t {
+  .porta::before {
     background: linear-gradient(90deg, #06222be6 20%, #06222b00 76%);
+  }
+  .porta-t {
     padding-top: 48px;
     min-height: inherit;
     align-content: center;

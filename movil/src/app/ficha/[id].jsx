@@ -16,7 +16,7 @@ import { bs, fecha, porcentaje } from '@alquiler360/compartido/formato.js';
 import { CATLUG, distancia, masCercanos } from '@alquiler360/compartido/lugares.js';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Animated, Linking, Platform, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Linking, Platform, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Acciones, Avatar, Boton, Chip, Fila, Foto, Gris, Icono, Linea, Nota, Panel, Pantalla, Texto } from '../../componentes/base';
 import { Calendario } from '../../componentes/calendario';
 import { Campo, Opciones, aNumero, exigir, useFormulario } from '../../componentes/formulario';
@@ -65,24 +65,21 @@ function Cercanos({ p }) {
   );
 }
 
-/** Galería: el marco proyecta la luz de la primera foto y, al bajar, las fotos se mueven más lento que la pantalla. */
-function Galeria({ p, y }) {
+/** Galería: el marco proyecta la luz de la primera foto . */
+function Galeria({ p }) {
   const { width } = useWindowDimensions();
-  const boxShadow = useLuz(p.fotos[0], 'm');
+  const boxShadow = useLuz(p.fotos[0]);
   const ancho = Math.min(width - 32, 688);
   const alto = Math.round(ancho * 0.75);
-  const translateY = y.interpolate({ inputRange: [16, alto + 16], outputRange: [0, alto * 0.35], extrapolate: 'clamp' });
   return (
     <View style={{ gap: 16 }}>
       <View style={{ borderRadius: 24, boxShadow }}>
         <View style={{ height: alto, borderRadius: 24, overflow: 'hidden' }}>
-          <Animated.View style={{ transform: [{ translateY }] }}>
             <ScrollView horizontal pagingEnabled showsHorizontalScrollIndicator={false} accessibilityLabel={`${p.fotos.length} fotos`}>
               {p.fotos.map((f, i) => (
                 <Foto key={f + i} foto={f} grande etiqueta={`Foto ${i + 1} de ${p.titulo}`} style={{ width: ancho, height: alto }} />
               ))}
             </ScrollView>
-          </Animated.View>
         </View>
       </View>
       {p.fotos.length > 1 && (
@@ -124,7 +121,6 @@ export default function Ficha() {
   const reservar = pedir('Reservar por días', <Reservar p={p} />);
   return (
     <Pantalla
-      portada={(y) => <Galeria p={p} y={y} />}
       pie={
         abierta && (
           <>
@@ -139,6 +135,7 @@ export default function Ficha() {
         )
       }
     >
+      <Galeria p={p} />
       <View style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
         <View style={{ flex: 1, gap: 8 }}>
           <Texto peso={700} tam={24} accessibilityRole="header">

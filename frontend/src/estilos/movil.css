@@ -18,18 +18,17 @@
     display: none;
   }
   #vista {
-    padding-bottom: 128px;
+    padding-bottom: 96px;
     gap: 24px;
   }
   #tabs {
     position: fixed;
-    inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    inset: auto 0 0;
     z-index: 950;
     display: flex;
-    padding: 4px;
-    border-radius: 24px;
-    max-width: 560px;
-    margin-inline: auto;
+    padding: 4px 8px calc(4px + env(safe-area-inset-bottom, 0px));
+    background: var(--sup);
+    border-top: 1px solid var(--lin);
   }
   #tabs a {
     flex: 1;
@@ -38,7 +37,6 @@
     align-content: center;
     gap: 2px;
     min-height: 56px;
-    border-radius: 20px;
     text-decoration: none;
     font-size: var(--t7);
     font-weight: 500;
@@ -46,12 +44,10 @@
   }
   #tabs [aria-current] {
     color: var(--pri);
-    background: var(--sup);
-    box-shadow: var(--relieve-s);
     font-weight: 700;
   }
   #aviso {
-    bottom: 104px;
+    bottom: 88px;
   }
   .demo {
     font-size: 0;
@@ -71,17 +67,26 @@
     transform: translateX(-50%);
     z-index: 600;
     border-radius: 99px;
-    box-shadow: 0 4px 16px #0005;
+  }
+  .ex-barra {
+    flex-wrap: wrap;
+  }
+  .busca {
+    flex: 1 0 100%;
+  }
+  .ex-barra .b {
+    display: inline-flex;
+    flex: 1;
   }
   .ver-mapa .ex-mapa {
     display: block;
-    height: calc(100dvh - 64px);
+    height: calc(100dvh - 129px);
   }
   .ver-mapa .ex-lista {
     display: none;
   }
   .ex-lista {
-    padding: 16px 16px 160px;
+    padding: 16px 16px 96px;
   }
   .gal {
     grid-template-columns: 1fr;
@@ -157,10 +162,12 @@
     align-items: center;
     justify-content: space-between;
     position: sticky;
-    bottom: 88px;
+    bottom: calc(65px + env(safe-area-inset-bottom, 0px));
     z-index: 700;
-    padding: 8px 8px 8px 16px;
-    border-radius: 24px;
+    margin-inline: -16px;
+    padding: 8px 16px;
+    background: var(--sup);
+    border-top: 1px solid var(--lin);
   }
   .cta-m div {
     display: grid;
@@ -185,7 +192,7 @@
     font-size: 0;
   }
   #perfil:not(:has(.av)) span::after {
-    content: "Entrar";
+    content: 'Entrar';
     font-size: var(--t6);
   }
   .buscador,

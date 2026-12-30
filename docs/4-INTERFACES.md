@@ -40,7 +40,7 @@ export function alMontar(id) { }                // opcional: mapas y movimiento
 
 ## Colores y estilos
 
-Los colores, tamaños y sombras están en `frontend/src/estilos/variables.css`, y dónde se aplica el relieve, el vidrio y la luz, en `superficies.css`. La [guía de línea gráfica](8-DISENO.md) explica cuándo usar cada uno. Cada línea tiene el color claro y el oscuro:
+Los colores, tamaños y sombras están en `frontend/src/estilos/variables.css`, y qué estilo lleva cada elemento, en `superficies.css`. La [guía de línea gráfica](8-DISENO.md) explica cuándo usar cada uno. Cada línea tiene el color claro y el oscuro:
 
 ```css
 --pri: light-dark(#0f4c5c, #7fd0dd);   /* principal */

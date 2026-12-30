@@ -2,7 +2,7 @@
 import { local } from './almacen-local.js';
 
 const sistema = matchMedia('(prefers-color-scheme: dark)');
-const FONDO = { light: '#e9eff0', dark: '#0f1d22' }; // --bg, para la barra del navegador
+const FONDO = { light: '#ffffff', dark: '#16282f' }; // --sup, para la barra del navegador
 
 /** '' (automático), 'light' o 'dark' */
 export const temaElegido = () => local.get('tema', '');
