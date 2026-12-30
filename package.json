@@ -1,0 +1,28 @@
+{
+  "name": "alquiler360",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ALQUILER 360: plataforma de alquiler y administración de inmuebles (web y móvil)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "compartido",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n backend,frontend -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "fotos": "node frontend/fotos/preparar.js",
+    "test": "npm run test -w compartido && npm run test -w backend",
+    "bd:migrar": "npm run migrar -w backend",
+    "bd:reiniciar": "npm run reiniciar -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "sharp": "^0.35.6"
+  }
+}

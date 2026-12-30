@@ -1,0 +1,138 @@
+/* Reservas por días, calendario, preparación de inmuebles, insumos y avisos */
+.cals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 24px 24px;
+}
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  text-align: center;
+  align-content: start;
+  font-variant-numeric: tabular-nums;
+}
+.cal b {
+  grid-column: 1/-1;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.cal b::first-letter {
+  text-transform: uppercase;
+}
+.cal i {
+  font-style: normal;
+  font-size: var(--t7);
+  color: var(--gris);
+}
+.cal span {
+  font-size: var(--t6);
+  line-height: 32px;
+  border-radius: 12px;
+  background: var(--campo);
+}
+.cal .pas {
+  background: none;
+  color: var(--gris);
+  opacity: 0.6;
+}
+.cal .ocu,
+.cal-m {
+  background: var(--mal-f);
+  color: var(--mal);
+  text-decoration: line-through;
+}
+.cal-m {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  vertical-align: -2px;
+}
+.tareas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 8px;
+}
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  text-align: left;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  border: 0;
+  border-radius: 16px;
+}
+.tarea:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.tarea i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.tarea i .i {
+  width: 17px;
+  height: 17px;
+  visibility: hidden;
+}
+.tarea[aria-pressed="true"] {
+  background: var(--ok-f);
+}
+.tarea[aria-pressed="true"] i {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--bg);
+}
+.tarea[aria-pressed="true"] i .i {
+  visibility: visible;
+}
+.insumos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px 78px;
+  gap: 8px;
+  align-items: center;
+}
+.insumos b {
+  font-size: var(--t6);
+}
+.insumos input {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: var(--t5);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.linea.urge > .i:first-child {
+  color: var(--mal);
+}
+.linea.nuevo b::after {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--ac-f);
+}
+.linea p {
+  margin: 0;
+}
+input[readonly] {
+  background: var(--sup) !important;
+  color: var(--gris) !important;
+}

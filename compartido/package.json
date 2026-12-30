@@ -1,0 +1,9 @@
+{
+  "name": "@alquiler360/compartido",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reglas de negocio y catálogos que usan por igual el backend y el frontend",
+  "exports": { "./*": "./*" },
+  "scripts": { "test": "node --test pruebas/*.test.js" }
+}

@@ -1,0 +1,61 @@
+{
+  "portada": "Tanda_1/portada-pc.jpg",
+  "portada-celular": "Tanda_1/portada-movil.jpg",
+  "compartir": "Tanda_2/p01-fachada.jpg",
+
+  "p01-fachada": "Tanda_2/p02-fachada.jpg",
+  "p01-sala": "Tanda_2/og-alquiler360.jpg",
+  "p01-cocina": "Tanda_3/t3-08-ambiente.jpg",
+  "p01-dormitorio": "Tanda_3/t3-09-ambiente.jpg",
+  "p01-bano": "Tanda_3/t3-10-ambiente.jpg",
+  "p01-patio": "Tanda_3/t3-20-ambiente.jpg",
+
+  "p02-fachada": "Tanda_2/p08-fachada.jpg",
+
+  "p03-fachada": "Tanda_1/p04-fachada.jpg",
+  "p03-sala": "Tanda_1/p04-galeria.jpg",
+  "p03-cocina": "Tanda_1/p04-sala.jpg",
+  "p03-dormitorio": "Tanda_1/p04-cocina.jpg",
+  "p03-bano": "Tanda_1/p04-dormitorio.jpg",
+  "p03-patio": "Tanda_1/p04-bano.jpg",
+
+  "p04-fachada": "Tanda_2/p01-fachada.jpg",
+  "p04-sala": "Tanda_2/p12-fachada.jpg",
+  "p04-cocina": "Tanda_3/t3-05-ambiente.jpg",
+  "p04-dormitorio": "Tanda_3/t3-06-ambiente.jpg",
+  "p04-bano": "Tanda_3/t3-07-ambiente.jpg",
+  "p04-patio": "Tanda_3/t3-19-ambiente.jpg",
+
+  "p05-fachada": "Tanda_2/p03-fachada.jpg",
+  "p05-sala": "Tanda_3/t3-01-ambiente.jpg",
+  "p05-cocina": "Tanda_3/t3-11-ambiente.jpg",
+  "p05-dormitorio": "Tanda_3/t3-12-ambiente.jpg",
+  "p05-bano": "Tanda_3/t3-22-ambiente.jpg",
+  "p05-patio": "Tanda_3/t3-21-ambiente.jpg",
+
+  "p06-fachada": "Tanda_2/p05-fachada.jpg",
+  "p06-sala": "Tanda_3/t3-02-ambiente.jpg",
+  "p06-cocina": "Tanda_3/t3-13-ambiente.jpg",
+  "p06-dormitorio": "Tanda_3/t3-23-ambiente.jpg",
+  "p06-bano": "Tanda_3/t3-24-ambiente.jpg",
+  "p06-patio": "Tanda_3/t3-25-ambiente.jpg",
+
+  "p07-fachada": "Tanda_3/t3-16-ambiente.jpg",
+
+  "p08-fachada": "Tanda_2/p06-fachada.jpg",
+  "p08-sala": "Tanda_3/t3-03-ambiente.jpg",
+  "p08-cocina": "Tanda_3/t3-26-ambiente.jpg",
+  "p08-dormitorio": "Tanda_3/t3-27-ambiente.jpg",
+
+  "p09-fachada": "Tanda_2/p09-fachada.jpg",
+  "p11-fachada": "Tanda_3/t3-17-ambiente.jpg",
+
+  "p22-fachada": "Tanda_2/p07-fachada.jpg",
+  "p24-fachada": "Tanda_3/t3-15-ambiente.jpg",
+  "p24-interior": "Tanda_3/t3-28-ambiente.jpg",
+  "p35-fachada": "Tanda_2/p11-fachada.jpg",
+  "p43-fachada": "Tanda_3/t3-18-ambiente.jpg",
+  "p49-fachada": "Tanda_2/p10-fachada.jpg",
+  "p49-interior": "Tanda_3/t3-04-ambiente.jpg",
+  "p49-bano": "Tanda_3/t3-14-ambiente.jpg"
+}

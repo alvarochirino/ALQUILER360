@@ -1,0 +1,6 @@
+ALQUILER 360 - Paquete JPG por tandas
+Tanda_1: 8 JPG
+Tanda_2: 12 JPG
+Tanda_3: 28 JPG
+Tanda_4: 0 JPG (pendiente)
+Tanda_5: 0 JPG (pendiente)

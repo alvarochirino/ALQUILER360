@@ -1,0 +1,323 @@
+/* Buscador, tarjetas y mapa */
+#vista.v-explorar {
+  max-width: none;
+  padding: 0;
+}
+.ex {
+  display: grid;
+  grid-template-columns: 288px minmax(392px, 1fr) minmax(0, 1.1fr);
+}
+.filtros {
+  padding: 24px;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.ex > .filtros {
+  position: sticky;
+  top: 64px;
+  height: calc(100dvh - 64px);
+  overflow: auto;
+}
+.fil-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 48px;
+}
+.ex-lista {
+  padding: 16px 24px 64px;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.ex-barra {
+  display: flex;
+  gap: 8px;
+}
+.busca {
+  position: relative;
+  flex: 1;
+}
+.busca .i {
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  color: var(--gris);
+}
+.busca input {
+  padding-left: 40px;
+}
+.ex-info {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ex-info h1 {
+  font-size: var(--t3);
+}
+.ex-info .campo {
+  font-size: var(--t6);
+}
+.ex-mapa {
+  position: sticky;
+  top: 64px;
+  height: calc(100dvh - 64px);
+}
+.solo-m,
+.flota {
+  display: none;
+}
+.lista {
+  display: grid;
+  gap: 24px;
+}
+.mapa {
+  height: 100%;
+  background: var(--m-tierra);
+  z-index: 0;
+}
+.mapa.chico {
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.zona-m {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 500;
+  padding: 2px 16px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.tar {
+  position: relative;
+  border-radius: 24px;
+  padding: 8px;
+}
+.tar:has(.tar-t:focus-visible) {
+  outline: 3px solid var(--ac-f);
+}
+.tar-f img {
+  width: 100%;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.tar-t {
+  display: grid;
+  gap: 8px;
+  padding: 24px 12px 12px;
+  text-decoration: none;
+}
+.tar-l {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tar h3 {
+  font-size: var(--t5);
+}
+.sello {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: var(--t6);
+  font-weight: 700;
+  pointer-events: none;
+}
+.sello .i {
+  width: 16px;
+  height: 16px;
+  fill: #f2b33d;
+  stroke: #b57a12;
+}
+.sello small {
+  font-weight: 500;
+  color: var(--ink);
+}
+.dat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--t6);
+}
+.dat span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dat .i {
+  width: 17px;
+  height: 17px;
+  color: var(--gris);
+}
+.dat.gr {
+  font-size: var(--t5);
+  gap: 8px 24px;
+}
+.cerca {
+  display: flex;
+  gap: 4px;
+  font-size: var(--t6);
+  color: var(--gris);
+}
+.cerca .i {
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+}
+.tar-p {
+  display: grid;
+}
+.tar-p b {
+  font-size: var(--t4);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.fav {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  z-index: 1;
+}
+.fav.suelto {
+  position: static;
+  flex: none;
+}
+.fav[aria-pressed="true"] .i {
+  fill: #e4482a;
+  stroke: #e4482a;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr));
+  gap: 24px;
+}
+@media (min-width: 1500px) {
+  .ex .lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pin.precio b {
+  display: block;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  background: #0f4c5c;
+  color: #fff;
+  border: 2px solid #fff;
+  padding: 4px 8px;
+  border-radius: 99px;
+  font:
+    700 13px Figtree,
+    system-ui;
+  box-shadow: 0 2px 6px #0005;
+}
+.pin.precio.sel,
+.pin.precio:hover {
+  z-index: 9999 !important;
+}
+.pin.precio.sel b,
+.pin.precio:hover b {
+  background: #c9431f;
+}
+.pin.casa .i,
+.pin.poi .i,
+.pin.lugar .i {
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 50%;
+  background: #c9431f;
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  display: block;
+}
+.pin.poi .i {
+  background: #fff;
+  color: #0f4c5c;
+  width: 30px;
+  height: 30px;
+  border-color: #0f4c5c;
+}
+.pin.casa {
+  z-index: 999 !important;
+}
+.pin.lugar span {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 150px;
+  background: #fff;
+  color: #10272e;
+  font-size: var(--t6);
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.leaflet-container {
+  font: inherit;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+.leaflet-popup-tip {
+  background: var(--bg);
+}
+.leaflet-container a.pop {
+  display: grid;
+  gap: 3px;
+  text-decoration: none;
+  color: inherit;
+  font-size: var(--t6);
+  padding-bottom: 12px;
+}
+.pop img {
+  aspect-ratio: 2;
+  object-fit: cover;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.pop > :not(img) {
+  padding: 0 12px;
+}
+.pop strong {
+  font-size: var(--t5);
+}
+.leaflet-bar a {
+  width: 40px !important;
+  height: 40px !important;
+  line-height: 40px !important;
+  color: var(--ink) !important;
+  border-color: var(--lin) !important;
+}
+.leaflet-control-attribution {
+  background: light-dark(#ffffffcc, #0c1c21cc) !important;
+  color: var(--gris) !important;
+  font-size: 11px !important;
+}

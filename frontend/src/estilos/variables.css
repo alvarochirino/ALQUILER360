@@ -1,0 +1,62 @@
+/* Línea gráfica: colores, letra, espacios y profundidad. La guía completa está en docs/8-DISENO.md */
+:root {
+  color-scheme: light dark;
+
+  /* ---------- Colores: light-dark(claro, oscuro) */
+  --bg: light-dark(#e9eff0, #0f1d22); /* fondo de la página */
+  --sup: light-dark(#f3f7f7, #16282f); /* tarjetas y paneles */
+  --sup2: light-dark(#dae5e7, #1f3740); /* etiquetas y avisos */
+  --campo: light-dark(#e3ebec, #0b171b); /* donde se escribe */
+  --ink: light-dark(#10272e, #eaf3f3);
+  --gris: light-dark(#4b6066, #a5bbbf);
+  --lin: light-dark(#cfdcde, #29424a);
+  --borde: light-dark(#7d959b, #56757e); /* contorno de campos */
+  --pri: light-dark(#0f4c5c, #7fd0dd);
+  --pri-t: light-dark(#fff, #08222a);
+  --ac: light-dark(#b5391a, #ff8f70);
+  --ac-f: #ff7a59;
+  --ok: light-dark(#17603f, #7ed6ac);
+  --ok-f: light-dark(#d5ecdf, #17402f);
+  --esp: light-dark(#704a00, #f2c469);
+  --esp-f: light-dark(#faeac4, #43340f);
+  --mal: light-dark(#a02616, #ff9f90);
+  --mal-f: light-dark(#fbddd6, #4b1f19);
+  --opc-f: light-dark(#fce3da, #3d251d);
+
+  /* ---------- Letra: siete tamaños, cada uno con un uso */
+  --t1: clamp(40px, 5.6vw, 64px); /* portada */
+  --t2: clamp(28px, 3vw, 40px); /* título de pantalla */
+  --t3: 24px; /* título de sección, precio */
+  --t4: 20px; /* título de tarjeta */
+  --t5: 16px; /* texto y botones */
+  --t6: 14px; /* detalle */
+  --t7: 12px; /* etiqueta mínima */
+
+  /* ---------- Profundidad: la luz viene de arriba a la izquierda */
+  --brillo: light-dark(#ffffff, #1f363f80);
+  --sombra: light-dark(#b9c8cb99, #050d10b3);
+  --relieve: 8px 8px 24px var(--sombra), -8px -8px 24px var(--brillo);
+  --relieve-m: 4px 4px 12px var(--sombra), -4px -4px 12px var(--brillo);
+  --relieve-s: 2px 2px 6px var(--sombra), -2px -2px 6px var(--brillo);
+  --hundido: inset 2px 2px 6px var(--sombra), inset -2px -2px 6px var(--brillo);
+  --vidrio: light-dark(#f3f7f7bf, #12232ac7);
+  --vidrio-b: light-dark(#ffffffcc, #ffffff1f);
+  --desenfoque: blur(20px) saturate(1.5);
+  --flota: 0 8px 32px light-dark(#0f4c5c2e, #00000080);
+
+  /* ---------- Mapa */
+  --m-tierra: light-dark(#f3f1ec, #132229);
+  --m-calle: light-dark(#ffffff, #2a4048);
+  --m-borde: light-dark(#dcd8cf, #1b2f36);
+  --m-troncal: light-dark(#fbd9a5, #6b5a35);
+  --m-verde: light-dark(#d3e8c8, #1c3a2c);
+  --m-agua: light-dark(#b4dbe8, #1a4a5b);
+  --m-texto: light-dark(#5a5f60, #b5c6c9);
+  --m-halo: light-dark(#fff, #13232a);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

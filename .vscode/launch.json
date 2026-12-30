@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "Encender ALQUILER 360", "type": "node-terminal", "request": "launch", "command": "npm run dev" },
+    { "name": "Ejecutar pruebas", "type": "node-terminal", "request": "launch", "command": "npm test" }
+  ]
+}

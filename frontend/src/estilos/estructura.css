@@ -1,0 +1,160 @@
+/* Barra superior, menú lateral y zona principal */
+#barra {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 clamp(16px, 2.5vw, 24px);
+  border-width: 0 0 1px !important;
+}
+#marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--t4);
+  white-space: nowrap;
+}
+#marca svg {
+  width: 30px;
+}
+#marca b {
+  font-weight: 800;
+}
+.demo {
+  font-size: var(--t6);
+  opacity: 0.85;
+  margin-left: 4px;
+  margin-right: auto;
+}
+#campana,
+#tema {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+}
+#campana[hidden] {
+  display: none;
+}
+#campana:hover,
+#tema:hover {
+  background: var(--sup2);
+}
+#campana b {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  min-width: 20px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: #ff7a59;
+  color: #2b0f07;
+  font-size: var(--t7);
+  line-height: 20px;
+  text-align: center;
+}
+#perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sup);
+  box-shadow: var(--relieve-s);
+  border: 0;
+  border-radius: 99px;
+  padding: 4px 16px 4px 8px;
+  min-height: 48px;
+  font-weight: 600;
+  font-size: var(--t6);
+  color: var(--ink);
+}
+#perfil .i {
+  margin-left: 8px;
+}
+#perfil .av {
+  background: #ff7a59;
+  color: #2b0f07;
+}
+.av {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sup2);
+  font-size: var(--t6);
+  font-weight: 700;
+}
+#cuerpo {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+#lado {
+  position: sticky;
+  top: 64px;
+  height: calc(100dvh - 64px);
+  overflow: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#lado a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--t5);
+}
+#lado a:hover {
+  background: var(--sup2);
+}
+#lado [aria-current] {
+  background: var(--pri) !important;
+  color: var(--pri-t);
+  font-weight: 600;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--pri) 32%, transparent);
+}
+#lado hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--lin);
+  margin: 12px 0;
+}
+#lado .nota {
+  margin-top: auto;
+  padding: 16px 12px 0;
+}
+#vista {
+  padding: clamp(16px, 2.6vw, 32px) clamp(16px, 2.8vw, 40px) 64px;
+  display: grid;
+  gap: 32px;
+  align-content: start;
+  max-width: 1280px;
+  width: 100%;
+  margin-inline: auto;
+}
+#vista > section,
+.fi-iz > section {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+#tabs {
+  display: none;
+}

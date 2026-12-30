@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>ALQUILER 360</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#e9eff0">
+    <script src="/tema.js"></script>
+    <meta name="description" content="Alquila y administra viviendas en Santa Cruz, Bolivia: costos completos a la vista, contratos, cobros y mantenimiento en un solo lugar.">
+    <meta property="og:title" content="ALQUILER 360: alquila y administra en un solo lugar">
+    <meta property="og:description" content="Viviendas en Santa Cruz por días, semanas o meses, con el costo completo a la vista.">
+    <meta property="og:image" content="/img/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_BO">
+    <link rel="icon" href="/icono.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icono-180.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+  </head>
+  <body>
+    <header id="barra">
+      <a href="#inicio" id="marca"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 1 0 13 13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M9.5 16.5 16 11l6.500 5.500V23h-13z" fill="#ff7a59"/></svg><span>ALQUILER <b>360</b></span></a>
+      <span class="demo"></span>
+      <a href="#avisos" id="campana" hidden></a>
+      <button type="button" id="tema" data-a="tema"></button>
+      <button type="button" id="perfil" data-a="perfiles"></button>
+    </header>
+    <div id="cuerpo">
+      <nav id="lado" aria-label="Secciones"></nav>
+      <main id="vista"><p class="vacio">Cargando ALQUILER 360...</p></main>
+    </div>
+    <nav id="tabs" aria-label="Secciones"></nav>
+    <dialog id="dlg"></dialog>
+    <div id="aviso" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

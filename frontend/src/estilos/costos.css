@@ -1,0 +1,52 @@
+/* Calculadora y reparto de costos */
+.calc {
+  display: grid;
+  grid-template-columns: 200px 1fr 160px;
+  gap: 24px;
+  align-items: end;
+}
+.calc input[type="range"] {
+  accent-color: #e4572e;
+  height: 46px;
+  width: 100%;
+}
+#desglose {
+  display: grid;
+  gap: 24px;
+  margin-top: 8px;
+}
+.neto {
+  display: grid;
+}
+.neto b {
+  font-size: clamp(40px, 7vw, 64px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.barra {
+  display: flex;
+  gap: 3px;
+  height: 32px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.n1 {
+  background: light-dark(#0f4c5c, #5fb6c5);
+}
+.n2 {
+  background: light-dark(#f2b33d, #e0a93f);
+}
+.n3 {
+  background: #ff7a59;
+}
+.pt {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+.ley .pt:not(:first-child) {
+  margin-left: 16px;
+}

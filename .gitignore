@@ -1,0 +1,16 @@
+node_modules/
+# Originales de las fotos: lo que usa el sistema queda en frontend/public/img
+Tanda_*/
+dist/
+.env
+.datos-locales/
+*.log
+.DS_Store
+.expo/
+# Claves de Firebase, Expo y firma de la app
+*service-account*.json
+*firebase-adminsdk*.json
+*.jks
+*.keystore
+*.p8
+*.p12

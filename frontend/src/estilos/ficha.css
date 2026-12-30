@@ -1,0 +1,238 @@
+/* Ficha de un inmueble */
+.ficha {
+  display: grid;
+  gap: 24px;
+}
+.gal {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.gal-g {
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  background: none;
+}
+.gal-g img {
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.gal-m {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 901px) {
+  /* Hasta tres fotos: una debajo de otra, para que no queden angostas */
+  .gal-m:not(:has(> :nth-child(4))) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.gal-m button {
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  min-height: 48px;
+}
+.gal-m img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gal-m [aria-pressed="true"] {
+  outline: 3px solid var(--ac-f);
+  outline-offset: -3px;
+}
+.gal-m [aria-pressed="true"] img {
+  opacity: 0.8;
+}
+.fi-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 368px;
+  gap: 40px;
+  align-items: start;
+}
+.fi-iz {
+  display: grid;
+  gap: 40px;
+}
+.fi-t {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fi-t .gris {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fi-iz > .dat,
+.fi-iz > .chips,
+.fi-iz > .desc {
+  margin-top: -24px;
+}
+.desc {
+  font-size: var(--t5);
+  max-width: 68ch;
+}
+.fi-de {
+  display: grid;
+  gap: 16px;
+  position: sticky;
+  top: 88px;
+}
+.caja {
+  border-radius: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 8px;
+}
+.caja hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--lin);
+  margin: 4px 0;
+}
+.fi-p {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+}
+.fi-p b {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.due {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+}
+.due div {
+  display: grid;
+}
+.lugs {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 24px;
+}
+.lugs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--lin);
+}
+.lugs div {
+  flex: 1;
+  display: grid;
+  line-height: 1.3;
+}
+.lugs b {
+  font-size: var(--t5);
+  font-weight: 600;
+}
+.lugs .i {
+  color: var(--ac);
+}
+.lugs span {
+  font-weight: 700;
+  white-space: nowrap;
+}
+.serv {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.serv li {
+  display: flex;
+  gap: 8px;
+}
+.serv .i {
+  color: var(--ok);
+}
+.cond {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+}
+.cond > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.pts {
+  display: flex;
+  gap: 4px;
+}
+.pts i {
+  width: 20px;
+  height: 8px;
+  border-radius: 3px;
+}
+.pts .on {
+  background: var(--pri);
+}
+details {
+  border-bottom: 1px solid var(--lin);
+}
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  cursor: pointer;
+}
+summary::before {
+  content: "+";
+  width: 24px;
+  font-size: var(--t4);
+}
+details[open] summary::before {
+  content: "−";
+}
+summary em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--gris);
+}
+.tres-c {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+}
+.mini {
+  display: grid;
+  gap: 2px;
+  text-decoration: none;
+  align-content: start;
+}
+.mini img {
+  border-radius: 16px;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  margin-bottom: 4px;
+}
+.mini b {
+  font-size: var(--t5);
+}
+.mini span {
+  line-height: 1.3;
+  font-size: var(--t5);
+}
+.cta-m {
+  display: none;
+}

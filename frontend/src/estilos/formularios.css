@@ -1,0 +1,114 @@
+/* Campos, casillas y selectores */
+.campo {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  font-size: var(--t6);
+}
+.campo input,
+.campo select,
+textarea,
+.escribe input,
+.busca input {
+  width: 100%;
+  font: inherit;
+  font-size: var(--t5);
+  font-weight: 400;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+}
+textarea {
+  resize: vertical;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+.form .ancho,
+.form > h2 {
+  grid-column: 1/-1;
+}
+.form > h2 {
+  margin-top: 16px;
+}
+.form > .b {
+  justify-self: start;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 8px;
+}
+.tarifas {
+  align-items: start;
+}
+.tarifas legend {
+  float: left;
+  width: 100%;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+  font-size: var(--t5);
+}
+.tick input {
+  width: 20px;
+  height: 20px;
+  accent-color: light-dark(#0f4c5c, #7fd0dd);
+  flex: none;
+}
+.tick em {
+  margin-left: auto;
+  font-style: normal;
+  font-size: var(--t6);
+  color: var(--gris);
+}
+.col2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.col2 legend {
+  grid-column: 1/-1;
+}
+/* Opciones: un canal hundido con la elegida en relieve */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  max-width: 100%;
+}
+.seg button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: var(--t6);
+  font-weight: 600;
+}
+.seg [aria-pressed="true"] {
+  color: var(--pri);
+}
+.par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
