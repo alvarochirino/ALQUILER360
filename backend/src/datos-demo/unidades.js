@@ -1,9 +1,24 @@
 // Unidades 13 a 50 y personas de la base de prueba
 
-/** Unidades 13 a 50 con interiores propios. Las demás comparten las fotos x01, x02... según su tipo. */
+/**
+ * Unidades 13 a 50 con interiores propios. Las demás comparten las fotos x01, x02... según su tipo.
+ * 'sala' es la foto propia (p14-sala); un nombre completo, como 'x01-sala', toma una compartida.
+ */
 export const FOTOS_PROPIAS = {
+  p13: ['fachada', 'x01-sala', 'x01-cocina', 'x01-dormitorio', 'p01-bano', 'estacionamiento'],
+  p14: ['fachada', 'ambiente', 'p01-bano', 'piscina', 'gimnasio', 'lobby'],
+  p15: ['fachada', 'recepcion', 'oficina', 'p49-bano'],
+  p16: ['fachada', 'x04-sala', 'x04-cocina', 'x02-dormitorio', 'p04-bano', 'jardin', 'infantil'],
+  p17: ['fachada', 'x05-sala', 'x01-cocina', 'x09-dormitorio', 'p07-bano'],
+  p19: ['fachada', 'x07-sala', 'x01-cocina', 'x03-dormitorio', 'p01-bano', 'azotea'],
+  p20: ['fachada', 'dormitorio', 'x04-cocina', 'p06-bano'],
   p24: ['fachada', 'interior'],
+  p26: ['fachada', 'estudio', 'x02-oficina', 'p06-bano'],
+  p31: ['fachada', 'x07-dormitorio', 'escritorio', 'x01-cocina', 'p06-bano'],
+  p33: ['fachada', 'parrillero', 'x01-sala', 'x01-cocina', 'x01-dormitorio', 'p05-bano'],
+  p39: ['fachada', 'recibidor', 'x07-sala', 'x01-cocina', 'x03-dormitorio', 'p02-bano', 'cine'],
   p49: ['fachada', 'interior', 'bano'],
+  p50: ['fachada', 'balcon', 'x08-sala', 'x04-cocina', 'x10-dormitorio', 'p06-bano'],
 };
 
 /** Una fila por unidad: id|tipo|zona|título|alquiler|expensas|dorm|baños|m2|parqueos|amoblado|mascotas|propietario|caso|inquilino */

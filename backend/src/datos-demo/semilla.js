@@ -9,7 +9,7 @@ import { INV_COCINA, INV_DORM, INV_SALA, inventarioDesde } from './inventarios.j
 export function semilla(anclaISO) {
   const f = (dias) => sumaDias(anclaISO, dias);
   const mesIni = (n) => sumaMeses(anclaISO.slice(0, 8) + '01', n);
-  const F = (id, patio) => ['fachada', 'sala', 'cocina', 'dormitorio', 'bano'].concat(patio ? ['patio'] : []).map((n) => `img/${id}-${n}.jpg`);
+  const F = (id, ...mas) => ['fachada', 'sala', 'cocina', 'dormitorio', 'bano', ...mas].map((n) => `img/${id}-${n}.jpg`);
   const c = (e, p, el, a, k) => ({ estructura: e, pintura: p, electrica: el, agua: a, carpinteria: k });
   const lista = (a) => Object.fromEntries(a.map((x) => [x.id, x]));
 
@@ -81,7 +81,7 @@ export function semilla(anclaISO) {
         desc: 'Quinto piso con luz de mañana, sala abierta a la cocina y balcón hacia la avenida. Se entrega amoblado y equipado, con internet instalado.',
         nota: 9.2,
         res: 18,
-        fotos: F('p01', true),
+        fotos: F('p01', 'patio'),
         inventario: inventarioDesde([INV_SALA, INV_COCINA, INV_DORM, 'Lavandería|Lavadora|1|1|3600'].join(';')),
       },
       {
@@ -109,7 +109,7 @@ export function semilla(anclaISO) {
         desc: 'Pensado para una persona o pareja. Edificio con lavandería común, piscina y control de acceso.',
         nota: 8.9,
         res: 24,
-        fotos: F('p02'),
+        fotos: F('p02', 'lavanderia'),
         inventario: inventarioDesde([INV_SALA, INV_COCINA, INV_DORM].join(';')),
       },
       {
@@ -137,7 +137,7 @@ export function semilla(anclaISO) {
         desc: 'Casa de una planta con techo de teja y galería al frente. Patio con sombra, espacio para dos vehículos y tanque elevado.',
         nota: 8.6,
         res: 7,
-        fotos: F('p03', true),
+        fotos: F('p03', 'patio'),
         inventario: [],
       },
       {
@@ -166,7 +166,7 @@ export function semilla(anclaISO) {
         desc: 'Dentro de condominio cerrado. Piscina propia, pérgola y paneles solares que cubren parte del consumo.',
         nota: 9.5,
         res: 9,
-        fotos: F('p04', true),
+        fotos: F('p04', 'comedor', 'patio', 'garaje'),
         inventario: inventarioDesde(
           [
             INV_SALA,
@@ -201,7 +201,7 @@ export function semilla(anclaISO) {
         desc: 'Dentro de una casona restaurada, con techos altos y patio central compartido. Cerca de mercados, bancos y transporte público.',
         nota: 8.3,
         res: 15,
-        fotos: F('p05', true),
+        fotos: F('p05', 'patio'),
         inventario: inventarioDesde([INV_SALA, INV_COCINA, INV_DORM].join(';')),
       },
       {
@@ -229,7 +229,7 @@ export function semilla(anclaISO) {
         desc: 'Casa independiente con patio, galería techada y ventilación cruzada. Transporte público a una cuadra.',
         nota: 8.1,
         res: 6,
-        fotos: F('p06', true),
+        fotos: F('p06', 'patio'),
         inventario: [],
       },
       {
@@ -342,7 +342,7 @@ export function semilla(anclaISO) {
         desc: 'Piso alto con vista abierta, cocina con isla y dos parqueos. Edificio con generador para áreas comunes y ascensores.',
         nota: 9.4,
         res: 12,
-        fotos: F('p10'),
+        fotos: F('p10', 'vestidor', 'terraza', 'lavanderia'),
         inventario: inventarioDesde([INV_SALA, INV_COCINA, INV_DORM, 'Lavandería|Lavadora y secadora|1|0|7200'].join(';')),
       },
       {
@@ -398,7 +398,7 @@ export function semilla(anclaISO) {
         desc: 'Casa amplia con piscina y pérgola. La ficha está en revisión: sirve para probar la verificación del equipo.',
         nota: 0,
         res: 0,
-        fotos: F('p12', true),
+        fotos: F('p12', 'patio'),
         inventario: inventarioDesde([INV_SALA, INV_COCINA, INV_DORM].join(';')),
       },
     ].map((p) => ({ estado: 'publicado', verificado: true, disponible: f(5), hist: [], ...p })),

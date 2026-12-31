@@ -11,6 +11,11 @@
   "p01-patio": "Tanda_3/t3-20-ambiente.jpg",
 
   "p02-fachada": "Tanda_2/p08-fachada.jpg",
+  "p02-sala": "ALQUILER360_Tanda5/01_sala_comedor.jpg",
+  "p02-cocina": "ALQUILER360_Tanda5/02_cocina_abierta.jpg",
+  "p02-dormitorio": "ALQUILER360_Tanda5/03_dormitorio_principal.jpg",
+  "p02-bano": "ALQUILER360_Tanda5/04_bano_completo.jpg",
+  "p02-lavanderia": "ALQUILER360_Tanda5/06_area_lavanderia.jpg",
 
   "p03-fachada": "Tanda_1/p04-fachada.jpg",
   "p03-sala": "Tanda_1/p04-galeria.jpg",
@@ -21,10 +26,12 @@
 
   "p04-fachada": "Tanda_2/p01-fachada.jpg",
   "p04-sala": "Tanda_2/p12-fachada.jpg",
+  "p04-comedor": "Tanda_3/t3-29-comedor.jpg",
   "p04-cocina": "Tanda_3/t3-05-ambiente.jpg",
   "p04-dormitorio": "Tanda_3/t3-06-ambiente.jpg",
   "p04-bano": "Tanda_3/t3-07-ambiente.jpg",
   "p04-patio": "Tanda_3/t3-19-ambiente.jpg",
+  "p04-garaje": "Tanda_3/t3-32-garaje.jpg",
 
   "p05-fachada": "Tanda_2/p03-fachada.jpg",
   "p05-sala": "Tanda_3/t3-01-ambiente.jpg",
@@ -41,21 +48,154 @@
   "p06-patio": "Tanda_3/t3-25-ambiente.jpg",
 
   "p07-fachada": "Tanda_3/t3-16-ambiente.jpg",
+  "p07-sala": "Tanda_6/p07-sala.jpg",
+  "p07-cocina": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p07-bano.jpg",
+  "p07-dormitorio": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p10-cocina.jpg",
+  "p07-bano": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p07-cocina.jpg",
 
   "p08-fachada": "Tanda_2/p06-fachada.jpg",
   "p08-sala": "Tanda_3/t3-03-ambiente.jpg",
   "p08-cocina": "Tanda_3/t3-26-ambiente.jpg",
   "p08-dormitorio": "Tanda_3/t3-27-ambiente.jpg",
+  "p08-bano": "ALQUILER360_Bloque1_Bloque2/Bloque_1/p50-fachada.jpg",
 
   "p09-fachada": "Tanda_2/p09-fachada.jpg",
-  "p11-fachada": "Tanda_3/t3-17-ambiente.jpg",
+  "p09-sala": "Tanda_6/p09-sala.jpg",
+  "p09-cocina": "Tanda_6/p09-cocina.jpg",
+  "p09-dormitorio": "Tanda_6/p09-dormitorio.jpg",
+  "p09-bano": "Tanda_6/p09-bano.jpg",
 
+  "p10-fachada": "Tanda_4/t4-01-fachada.jpg",
+  "p10-sala": "Tanda_3/t3-34-sala.jpg",
+  "p10-cocina": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p07-dormitorio.jpg",
+  "p10-dormitorio": "ALQUILER360_Tanda5/05_dormitorio_secundario.jpg",
+  "p10-lavanderia": "Tanda_3/t3-33-lavanderia.jpg",
+  "p10-terraza": "Tanda_3/t3-31-terraza.jpg",
+  "p10-bano": "ALQUILER360_Tanda5/11_bano_visitas_medio_bano.jpg",
+  "p10-vestidor": "ALQUILER360_Tanda5/10_vestidor_walk_in_closet.jpg",
+
+  "p11-fachada": "Tanda_3/t3-17-ambiente.jpg",
+  "p11-sala": "Tanda_6/p11-sala.jpg",
+  "p11-cocina": "Tanda_6/p11-cocina.jpg",
+  "p11-dormitorio": "Tanda_6/p11-dormitorio.jpg",
+  "p11-bano": "Tanda_6/p11-bano.jpg",
+
+  "p12-fachada": "Tanda_4/t4-17-fachada.jpg",
+  "p12-sala": "Tanda_6/p12-sala.jpg",
+  "p12-cocina": "Tanda_6/p12-cocina.jpg",
+  "p12-dormitorio": "Tanda_6/p12-dormitorio.jpg",
+  "p12-bano": "Tanda_6/p12-bano.jpg",
+  "p12-patio": "Tanda_6/p12-patio.jpg",
+
+  "p13-fachada": "Tanda_6/p13-fachada.jpg",
+  "p13-estacionamiento": "ALQUILER360_Tanda5/15_estacionamiento_subterraneo.jpg",
+
+  "p14-fachada": "Tanda_4/t4-10-fachada.jpg",
+  "p14-ambiente": "Tanda_3/t3-36-monoambiente.jpg",
+  "p14-piscina": "ALQUILER360_Tanda5/14_piscina_solarium.jpg",
+  "p14-gimnasio": "ALQUILER360_Tanda5/13_gimnasio.jpg",
+  "p14-lobby": "ALQUILER360_Tanda5/12_lobby_area_comun.jpg",
+
+  "p15-fachada": "Tanda_4/t4-25-fachada.jpg",
+  "p15-recepcion": "Tanda_3/t3-35-recepcion.jpg",
+  "p15-oficina": "ALQUILER360_Tanda5/17_sala_coworking.jpg",
+
+  "p16-fachada": "Tanda_6/p16-fachada.jpg",
+  "p16-jardin": "ALQUILER360_Tanda5/19_patio_central_jardin.jpg",
+  "p16-infantil": "ALQUILER360_Tanda5/18_sala_infantil.jpg",
+
+  "p17-fachada": "Tanda_6/p17-fachada.jpg",
+  "p18-fachada": "Tanda_4/t4-23-fachada.jpg",
+
+  "p19-fachada": "Tanda_4/t4-19-fachada.jpg",
+  "p19-azotea": "ALQUILER360_Tanda5/16_terraza_azotea_parrilla.jpg",
+
+  "p20-fachada": "Tanda_4/t4-21-fachada.jpg",
+  "p20-dormitorio": "Tanda_3/t3-38-dormitorio.jpg",
+
+  "p21-fachada": "Tanda_4/t4-12-fachada.jpg",
   "p22-fachada": "Tanda_2/p07-fachada.jpg",
+  "p23-fachada": "Tanda_6/p23-fachada.jpg",
+
   "p24-fachada": "Tanda_3/t3-15-ambiente.jpg",
   "p24-interior": "Tanda_3/t3-28-ambiente.jpg",
+
+  "p25-fachada": "Tanda_4/t4-14-fachada.jpg",
+
+  "p26-fachada": "Tanda_4/t4-11-fachada.jpg",
+  "p26-estudio": "Tanda_3/t3-30-estudio.jpg",
+
+  "p27-fachada": "Tanda_4/t4-02-fachada.jpg",
+  "p28-fachada": "Tanda_4/t4-07-fachada.jpg",
+  "p29-fachada": "Tanda_4/t4-05-fachada.jpg",
+  "p30-fachada": "Tanda_6/p30-fachada.jpg",
+
+  "p31-fachada": "Tanda_4/t4-24-fachada.jpg",
+  "p31-escritorio": "ALQUILER360_Tanda5/08_home_office_estudio.jpg",
+
+  "p32-fachada": "Tanda_6/p32-fachada.jpg",
+
+  "p33-fachada": "Tanda_4/t4-22-fachada.jpg",
+  "p33-parrillero": "Tanda_3/t3-37-churrasquera.jpg",
+
+  "p34-fachada": "Tanda_6/p34-fachada.jpg",
   "p35-fachada": "Tanda_2/p11-fachada.jpg",
+  "p36-fachada": "Tanda_4/t4-04-fachada.jpg",
+  "p37-fachada": "Tanda_4/t4-06-fachada.jpg",
+  "p38-fachada": "Tanda_4/t4-09-fachada.jpg",
+
+  "p39-fachada": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p08-bano.jpg",
+  "p39-recibidor": "ALQUILER360_Tanda5/09_recibidor_foyer.jpg",
+  "p39-cine": "ALQUILER360_Tanda5/20_sala_cine.jpg",
+
+  "p40-fachada": "ALQUILER360_Bloque1_Bloque2/Bloque_1/p40-fachada.jpg",
+  "p41-fachada": "Tanda_4/t4-18-fachada.jpg",
+  "p42-fachada": "Tanda_4/t4-13-fachada.jpg",
   "p43-fachada": "Tanda_3/t3-18-ambiente.jpg",
+  "p44-fachada": "ALQUILER360_Bloque1_Bloque2/Bloque_1/p46-fachada.jpg",
+  "p45-fachada": "Tanda_4/t4-16-fachada.jpg",
+  "p46-fachada": "ALQUILER360_Bloque1_Bloque2/Bloque_2/p07-sala.jpg",
+  "p47-fachada": "Tanda_4/t4-03-fachada.jpg",
+  "p48-fachada": "Tanda_4/t4-15-fachada.jpg",
+
   "p49-fachada": "Tanda_2/p10-fachada.jpg",
   "p49-interior": "Tanda_3/t3-04-ambiente.jpg",
-  "p49-bano": "Tanda_3/t3-14-ambiente.jpg"
+  "p49-bano": "Tanda_3/t3-14-ambiente.jpg",
+
+  "p50-fachada": "ALQUILER360_Bloque1_Bloque2/Bloque_1/p44-fachada.jpg",
+  "p50-balcon": "ALQUILER360_Tanda5/07_balcon_terraza_cubierta.jpg",
+
+  "x01-sala": "Tanda_6/x01-sala.jpg",
+  "x01-cocina": "Tanda_6/x01-cocina.jpg",
+  "x01-dormitorio": "Tanda_6/x01-dormitorio.jpg",
+  "x01-local": "Tanda_6/x01-local.jpg",
+
+  "x02-sala": "Tanda_6/x02-sala.jpg",
+  "x02-dormitorio": "Tanda_6/x02-dormitorio.jpg",
+  "x02-oficina": "Tanda_6/x02-oficina.jpg",
+
+  "x03-sala": "Tanda_6/x03-sala.jpg",
+  "x03-dormitorio": "Tanda_6/x03-dormitorio.jpg",
+
+  "x04-sala": "Tanda_6/x04-sala.jpg",
+  "x04-cocina": "Tanda_6/x04-cocina.jpg",
+  "x04-dormitorio": "Tanda_6/x04-dormitorio.jpg",
+
+  "x05-sala": "Tanda_6/x05-sala.jpg",
+  "x05-dormitorio": "Tanda_6/x05-dormitorio.jpg",
+
+  "x06-sala": "Tanda_6/x06-sala.jpg",
+  "x06-dormitorio": "Tanda_6/x06-dormitorio.jpg",
+
+  "x07-sala": "Tanda_6/x07-sala.jpg",
+  "x07-dormitorio": "Tanda_6/x07-dormitorio.jpg",
+
+  "x08-sala": "Tanda_6/x08-sala.jpg",
+  "x08-dormitorio": "Tanda_6/x08-dormitorio.jpg",
+
+  "x09-sala": "Tanda_6/x09-sala.jpg",
+  "x09-dormitorio": "Tanda_6/x09-dormitorio.jpg",
+
+  "x10-sala": "Tanda_6/x10-sala.jpg",
+  "x10-dormitorio": "Tanda_6/x10-dormitorio.jpg"
 }

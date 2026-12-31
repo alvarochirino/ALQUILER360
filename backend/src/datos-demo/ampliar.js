@@ -78,7 +78,7 @@ export function ampliarConUnidades(B, f) {
       desc: `${titulo}. ${DESCRIPCION[tipo].join(' ')}`,
       nota: ['rev', 'obs'].includes(caso) ? 0 : +(7.6 + ((i * 5) % 19) / 10).toFixed(1),
       res: ['rev', 'obs'].includes(caso) ? 0 : 2 + ((i * 7) % 23),
-      fotos: (FOTOS_PROPIAS[id]?.map((x) => `${id}-${x}`) || [
+      fotos: (FOTOS_PROPIAS[id]?.map((x) => (x.includes('-') ? x : `${id}-${x}`)) || [
         `${id}-fachada`,
         ...(tipo === 'local'
           ? [`x${n2((i % 2) + 1)}-local`, `p${n2((i % 12) + 1)}-bano`]

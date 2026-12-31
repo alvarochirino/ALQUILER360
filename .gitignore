@@ -1,6 +1,7 @@
 node_modules/
 # Originales de las fotos: lo que usa el sistema queda en frontend/public/img
-Tanda_*/
+*Tanda*/
+*Bloque*/
 dist/
 .env
 .datos-locales/

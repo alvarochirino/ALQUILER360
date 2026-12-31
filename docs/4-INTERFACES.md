@@ -56,7 +56,7 @@ Hay dos maneras de cambiarlas:
 
 ### Colocar una tanda de fotos de muestra
 
-1. Deja los originales en su carpeta (`Tanda_4`, `Tanda_5`...), con cualquier nombre.
+1. Deja los originales en su carpeta (`Tanda_6`, `Tanda_7`...), con cualquier nombre; la carpeta debe llevar la palabra `Tanda` o `Bloque`.
 2. Mira qué muestra cada uno y anótalo en `frontend/fotos/lista.json`: a la izquierda, la foto del sistema; a la derecha, el archivo original.
 
    ```json
@@ -65,17 +65,18 @@ Hay dos maneras de cambiarlas:
 3. Ejecuta `npm run fotos`. Recorta, ajusta el peso, crea la versión liviana y dice qué originales no ubicaste y qué fotos siguen pendientes.
 4. Ejecuta `npm run build` y recarga con `Ctrl + F5`.
 
-Guíate por lo que se ve, no por el nombre: en las tandas 1 a 3 muchos nombres no correspondían a la imagen. Para mover una foto de lugar, cambia la lista y repite el paso 3.
+Guíate por lo que se ve, no por el nombre: en varias tandas muchos nombres no correspondían a la imagen. Para mover una foto de lugar, cambia la lista y repite el paso 3.
 
 | Nombre | Qué es | Tamaño |
 |---|---|---|
 | `p01-fachada`, `-sala`, `-cocina`, `-dormitorio`, `-bano`, `-patio` | Unidades 1 a 12 | 1920 × 1280 px |
+| `p04-comedor`, `p10-terraza`, `p14-ambiente`... | Ambientes propios de una sola unidad | 1920 × 1280 px |
 | `p13-fachada` a `p50-fachada` | Fachada de las demás | 1920 × 1280 px |
 | `x01-sala`, `x01-cocina`, `x01-oficina`... | Interiores que comparten las unidades 13 a 50 | 1920 × 1280 px |
 | `portada`, `portada-celular` | Portada en computadora y en celular | 2400 × 1120 y 1080 × 1740 px |
 | `compartir` | Vista previa al enviar el enlace | 1200 × 630 px |
 
 - Qué fotos muestra cada unidad se define en `backend/src/datos-demo`: `semilla.js` para la 1 a la 12 y `FOTOS_PROPIAS` en `unidades.js` para darle interiores propios a otra. Tras cambiarlo, reinicia los datos de prueba.
-- Las carpetas `Tanda_...` no se suben a GitHub. Guarda una copia: el sistema solo necesita `frontend/public/img`.
+- Las carpetas `Tanda...` y `Bloque...` no se suben a GitHub. Guarda una copia: el sistema solo necesita `frontend/public/img`.
 
 Las fotos que suben los usuarios se achican a 1600 px y se guardan en la base de datos.
